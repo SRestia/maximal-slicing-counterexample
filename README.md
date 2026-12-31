@@ -16,7 +16,7 @@ The slicing may cover only a part of the maximal globally hyperbolic development
 - *New here:* a complete maximal Cauchy surface in a vacuum region that contains a timelike chain approaching a singularity, although the vacuum metric is close to the reference metric only in $C^0$; a time estimate for maximal slicings from the positive mass theorem and radial traces; and a sweeping argument that excludes maximal slices bending around the singularity.
 - *Not covered:* the result is about single data sets. It does not address generic data, the maximal length of the slicing, how it breaks down, or the cosmological (constant mean curvature) version of the conjecture.
 
-[Paper (PDF)](paper/maximal-slicing-counterexample.pdf) · [Manuscript (Markdown, by section)](manuscript/) · [Verification record](verification/README.md)
+[Zenodo (DOI 10.5281/zenodo.25822113)](https://doi.org/10.5281/zenodo.25822113) · [Paper (PDF)](paper/maximal-slicing-counterexample.pdf) · [Manuscript (Markdown, by section)](manuscript/) · [Verification record](verification/README.md)
 
 ## Outline
 
@@ -43,7 +43,7 @@ Reviews by AI models do not replace peer review. Independent checking is welcome
 
 ## How to cite
 
-Shuo Zhang, *A counterexample to the long-time existence of maximal slicings of asymptotically flat vacuum spacetimes*, preprint, version 1.0, 31 December 2026. <https://github.com/SRestia/maximal-slicing-counterexample>
+Shuo Zhang, *A counterexample to the long-time existence of maximal slicings of asymptotically flat vacuum spacetimes*, preprint, version 1.0, Zenodo, 2026. [doi:10.5281/zenodo.25822113](https://doi.org/10.5281/zenodo.25822113) (all versions: [doi:10.5281/zenodo.25822112](https://doi.org/10.5281/zenodo.25822112)).
 
 ## Building the PDF
 
