@@ -6,7 +6,7 @@
 
 Moncrief and Eardley ([1981](https://doi.org/10.1007/BF00764275)) conjectured that asymptotically flat vacuum initial data with vanishing mean curvature can always be evolved in the maximal slicing gauge up to arbitrarily large values of the time at infinity, whether or not singularities form. In this gauge every time slice has zero mean curvature and the lapse tends to 1 at spatial infinity. The paper gives a counterexample.
 
-**Theorem.** There are $C^\infty$, complete, one-ended vacuum data $(h,K)$ on $\mathbb R^3$ with $\operatorname{tr}_hK=0$ and a number $\tau_*<\infty$ such that every maximal slicing with these initial data has length at most $\tau_*$. Outside a compact set the data are induced on a hypersurface of a Schwarzschild spacetime of mass $m>0$, with $h=(1+\frac{m}{2\rho})^4\delta+O_\infty(\rho^{-4})$ and $K=O_\infty(\rho^{-3})$.
+**Theorem.** There are $C^\infty$, complete, one-ended vacuum data $(h,K)$ on $\mathbb R^3$ with $\operatorname{tr} K=0$ and a number $\tau_{\ast}<\infty$ such that every maximal slicing with these initial data has length at most $\tau_{\ast}$. Outside a compact set the data are induced on a hypersurface of a Schwarzschild spacetime of mass $m>0$, with $h=(1+\frac{m}{2\rho})^4\delta+O_\infty(\rho^{-4})$ and $K=O_\infty(\rho^{-3})$.
 
 The slicing may cover only a part of the maximal globally hyperbolic development, and no uniform control of the leaves is assumed.
 
@@ -21,7 +21,7 @@ The slicing may cover only a part of the maximal globally hyperbolic development
 ## Outline
 
 1. **The vacuum region (§2).** From the companion paper we take a smooth vacuum metric around a singular point (the tip), close in $C^0$ to a spherically symmetric Einstein–massless Vlasov solution, with an exactly Schwarzschild exterior.
-2. **Reference graphs (§3).** Ordinary differential equations give a complete maximal graph $S_*$ of the reference metric that passes below the tip, and a family of graphs $P_\lambda$ with small positive mean curvature that run into the tip as $\lambda\to0$.
+2. **Reference graphs (§3).** Ordinary differential equations give a complete maximal graph $S_{\ast}$ of the reference metric that passes below the tip, and a family of graphs $P_\lambda$ with small positive mean curvature that run into the tip as $\lambda\to0$.
 3. **A barrier argument in $C^0$ (§4).** An area-maximising surface for the vacuum metric cannot touch a strict barrier of the reference metric. The proof is a flux comparison and does not use derivatives of the vacuum metric.
 4. **The initial surface (§5).** Area maximisation between two barriers gives a smooth complete maximal surface $S_0$ in the vacuum region. Its data are the data of the theorem.
 5. **Time at infinity (§6).** On every leaf, a conformal change and the positive mass theorem bound $\int(|\nabla N|^2+N^2|K|^2)$ by $16\pi m$. Radial traces then show that a leaf of large $\tau$ has passed a fixed distant sphere.
