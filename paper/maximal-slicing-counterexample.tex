@@ -1,0 +1,1802 @@
+% Options for packages loaded elsewhere
+\PassOptionsToPackage{unicode}{hyperref}
+\PassOptionsToPackage{hyphens}{url}
+\PassOptionsToPackage{dvipsnames,svgnames,x11names}{xcolor}
+\documentclass[
+  11pt,
+  a4paper,
+]{article}
+\usepackage{xcolor}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb}
+\setcounter{secnumdepth}{-\maxdimen} % remove section numbering
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{textcomp} % provide euro and other symbols
+\else % if luatex or xetex
+  \usepackage{fontspec} % this also loads fontspec
+  \defaultfontfeatures{Scale=MatchLowercase}
+  \defaultfontfeatures[\rmfamily]{Ligatures=TeX,Scale=1}
+\fi
+
+\ifPDFTeX\else
+  % xetex/luatex font selection
+\fi
+% Use upquote if available, for straight quotes in verbatim environments
+\IfFileExists{upquote.sty}{\usepackage{upquote}}{}
+\IfFileExists{microtype.sty}{% use microtype if available
+  \usepackage[]{microtype}
+  \UseMicrotypeSet[protrusion]{basicmath} % disable protrusion for tt fonts
+}{}
+\makeatletter
+\@ifundefined{KOMAClassName}{% if non-KOMA class
+  \IfFileExists{parskip.sty}{%
+    \usepackage{parskip}
+  }{% else
+    \setlength{\parindent}{0pt}
+    \setlength{\parskip}{6pt plus 2pt minus 1pt}}
+}{% if KOMA class
+  \KOMAoptions{parskip=half}}
+\makeatother
+\setlength{\emergencystretch}{3em} % prevent overfull lines
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\usepackage{amssymb,graphicx}
+\usepackage[mathscr]{euscript}
+\allowdisplaybreaks\raggedbottom\sloppy
+\setcounter{MaxMatrixCols}{20}
+\AtBeginDocument{\hypersetup{pdfauthor={Shuo Zhang}}}
+\usepackage{bookmark}
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
+\urlstyle{same}
+\hypersetup{
+  pdftitle={A counterexample to the long-time existence of maximal slicings of asymptotically flat vacuum spacetimes},
+  colorlinks=true,
+  linkcolor={black},
+  filecolor={Maroon},
+  citecolor={Blue},
+  urlcolor={blue},
+  pdfcreator={LaTeX via pandoc}}
+
+\title{A counterexample to the long-time existence of maximal slicings
+of asymptotically flat vacuum spacetimes}
+\author{Shuo Zhang\footnote{Independent researcher. ORCID
+  \href{https://orcid.org/0009-0001-3612-7703}{0009-0001-3612-7703}.
+  AI-assisted work; see the repository README for contributions.}}
+\date{31 December 2026 (v1.0)}
+
+\begin{document}
+\maketitle
+\begin{abstract}
+Moncrief and Eardley conjectured in 1981 that asymptotically flat vacuum
+initial data with vanishing mean curvature can be evolved in the maximal
+slicing gauge, with lapse tending to one at infinity, up to arbitrarily
+large values of the time at infinity, whether or not singularities form.
+We give a counterexample. There are smooth, complete, one-ended vacuum
+data on \(\mathbb R^3\) with zero mean curvature, which near infinity
+are the data of a hypersurface in a Schwarzschild spacetime, such that
+every maximal slicing with these initial data has bounded length. We use
+the interior vacuum construction of a companion paper on smooth vacuum
+naked singularities, with an exterior end that is exactly Schwarzschild.
+We construct a complete maximal hypersurface there by area maximisation,
+show with the positive mass theorem that late leaves of a maximal
+slicing would have to pass a fixed distant sphere, and sweep a family of
+barriers towards the singularity to exclude such leaves.
+\end{abstract}
+
+{
+\setcounter{tocdepth}{2}
+\tableofcontents
+}
+\section{1. Introduction}\label{introduction}
+
+\subsection{1.1. The conjecture and the
+result}\label{the-conjecture-and-the-result}
+
+Consider vacuum initial data \((\Sigma,h,K)\) for the Einstein equations
+in \(3+1\) dimensions with zero cosmological constant. The data are
+called maximal if \(\operatorname{tr}_hK=0\). In the maximal slicing
+gauge one foliates the development by spacelike hypersurfaces \(S_\tau\)
+of zero mean curvature, and normalises the time function by requiring
+that the lapse tends to \(1\) at spatial infinity. Then \(\tau\) is the
+proper time of observers at rest at infinity.
+
+Moncrief and Eardley {[}ME81{]} proposed that for every regular
+asymptotically flat maximal data set this evolution can be continued to
+arbitrarily large \(\tau\), whether or not singularities form. Precise
+statements can be found in the introduction of Beig and Ó Murchadha
+{[}BOM98{]} and in Bartnik's problem list {[}Bar89{]}; see also
+{[}Lan21, Col17{]}. The motivation is that maximal slices tend to avoid
+singularities. In the Schwarzschild spacetime, for example, the slices
+accumulate at \(r=3m/2\) as \(\tau\to\infty\). The conjecture is a
+global existence statement that is related to weak cosmic censorship,
+but makes no assertion about null infinity.
+
+\textbf{Definition 1.1.} Let \((h,K)\) be smooth, complete,
+asymptotically flat vacuum data on \(\mathbb R^3\) with
+\(\operatorname{tr}_hK=0\). A \emph{maximal evolution} of length
+\(\tau_1\in(0,\infty]\) is a smooth time-oriented vacuum spacetime
+\(\mathcal D\) with initial spacelike boundary \(S_0\), together with a
+smooth surjective function \(\tau:\mathcal D\to[0,\tau_1)\) with past
+directed timelike gradient, such that \(S_0=\tau^{-1}(0)\) carries the
+data \((h,K)\), every level set \(S_\tau\) is a Cauchy surface of
+\(\mathcal D\) with vanishing mean curvature, and on every \(S_\tau\)
+the lapse \(N=(-g(\nabla\tau,\nabla\tau))^{-1/2}\) tends to \(1\) at
+infinity.
+
+Maximal evolutions of small length exist by the implicit function
+theorem for the maximal surface equation with prescribed limiting height
+at infinity. The linearised operator \(\Delta-|K|^2\) is an isomorphism
+between the weighted Hölder spaces \(C^{2,\alpha}_{-q}\) and
+\(C^{0,\alpha}_{-q-2}\) for \(0<q<1\) (see {[}Bar84{]}). No uniformity
+in \(\tau\) is required, no decay is imposed on \(h\) and \(K\) on later
+leaves, and \(\mathcal D\) may be a proper subset of the maximal
+globally hyperbolic development.
+
+\textbf{Theorem 1.2.} There exist \(C^\infty\), complete, one-ended
+vacuum data \((h,K)\) on \(\mathbb R^3\) with
+\(\operatorname{tr}_hK=0\), and a number \(\tau_*<\infty\), such that
+every maximal evolution of \((h,K)\) has length at most \(\tau_*\).
+Outside a compact set the data are induced on a hypersurface of a
+Schwarzschild spacetime of mass \(m>0\), and \[
+ h_{ij}=\Big(1+\frac m{2\rho}\Big)^4\delta_{ij}+O_\infty(\rho^{-4}),\qquad K_{ij}=O_\infty(\rho^{-3}).      \tag{1.1}
+\]
+
+Here \(O_\infty(\rho^{-q})\) means that the \(l\)-th derivatives are
+\(O(\rho^{-q-l})\) for every \(l\). The data therefore satisfy every
+usual asymptotic flatness condition, to all orders, and the failure is
+not caused by the behaviour at infinity. Theorem 1.2 gives a negative
+answer to the conjecture for smooth asymptotically flat vacuum data.
+
+The theorem concerns single data sets. It says nothing about generic
+data. We do not determine the maximal length of the evolution, or how
+the foliation breaks down.
+
+\subsection{1.2. The construction}\label{the-construction}
+
+The starting point is the companion paper {[}Z{]}, which constructs
+smooth vacuum spacetimes with a naked singularity. In {[}Z{]} a slowly
+varying family of homothetic spherically symmetric Einstein--massless
+Vlasov solutions is approximated by a vacuum metric, in which the matter
+is replaced by sparse packets of high-frequency gravitational waves. The
+vacuum metric \(g\) is smooth away from the singular point, the
+\emph{tip}. It is close to the reference metric \(\bar g\) in \(C^0\),
+but not in \(C^1\). We use the interior region of {[}Z{]} and its
+exterior end which is exactly Schwarzschild; we do not use the
+construction at null infinity.
+
+That maximal slices might run into a singularity that is not hidden was
+observed by Eardley and Smarr {[}ES79{]} for the collapse of dust. A
+naked singularity does not contradict the conjecture automatically. A
+maximal slicing could bend around the tip and leave it in its future for
+ever. We have to exclude this.
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  \emph{Initial surface} (Sections 3--5). In the reference metric we
+  find a complete maximal hypersurface \(S_*\) which starts on the axis,
+  crosses the past light cone of the tip, passes close to the punctured
+  initial surface \(\Sigma\) of {[}Z{]}, which is approximately
+  time-symmetric, and ends in the Schwarzschild region. Since \(g\) is
+  only \(C^0\) close to \(\bar g\), mean curvatures cannot be compared.
+  We therefore maximise area between two barriers. That a strict barrier
+  for \(\bar g\) cannot be touched by an area maximiser for \(g\)
+  follows from a flux argument which uses the values of the metrics only
+  (Section 4). This gives a smooth maximal surface \(S_0\) in the vacuum
+  region with the tip in its future. The theorem is about the data on
+  \(S_0\).
+\item
+  \emph{The time at infinity} (Section 6). Suppose that a maximal
+  evolution contains a leaf \(S_\tau\) with \(\tau\) large. On each
+  leaf, conformal deformation with the factor \(((7+N)/8)^4\) and the
+  positive mass theorem give \(\int(|\nabla N|^2+N^2|K|^2)\le16\pi m\).
+  If a point \(p\) on a distant sphere \(r=R\) with \(|t|\le R/5\) were
+  not in the past of \(S_\tau\), then all leaves up to \(S_\tau\) would
+  stay below the future light cone of \(p\) in an open set of
+  directions. In these directions a trace estimate shows that the leaves
+  rise at a definite average rate at a fixed radius, which bounds
+  \(\tau\). So for \(\tau\ge T_R\) the leaf \(S_\tau\) has passed the
+  sphere.
+\item
+  \emph{Sweeping} (Section 7). In the reference metric there is a family
+  of spacelike graphs \(P_\lambda\) over \(\{r\le R\}\) with small
+  positive mean curvature which meet the axis at \(T=-\lambda\). They
+  have their boundary in the region already passed by \(S_\tau\).
+  Starting from a graph below \(S_0\) we decrease \(\lambda\). By the
+  result of Section 4 the leaf \(S_\tau\), which maximises area, cannot
+  be touched. Hence it lies to the future of all \(P_\lambda\), and
+  therefore to the future of points on the axis that converge to the
+  tip. Then a chain of small causal diamonds constructed in {[}Z{]}
+  would be contained in a compact subset of the development and would
+  have a common future event. The geometry of these diamonds excludes
+  this.
+\end{enumerate}
+
+In the third step the singularity is visible in a quantitative sense:
+the barriers reach from the tip to a sphere from which one can signal to
+infinity.
+
+\subsection{1.3. What is used from {[}Z{]}}\label{what-is-used-from-z}
+
+All properties of the spacetime of {[}Z{]} that we need are collected in
+Proposition 2.1. The remaining sections do not refer to the construction
+of {[}Z{]}, except for explicit facts about the profile equations in
+Section 3 and for the criterion based on small diamonds in Section 7.
+The paper {[}Z{]} is a recent preprint which has not been refereed;
+Theorem 1.2 depends on it.
+
+\subsection{1.4. Conventions}\label{conventions}
+
+The signature is \((-+++)\), the coordinate \(T\) increases to the
+physical future, and \(n\) denotes the future unit normal of a spacelike
+hypersurface. We use the sign for which the mean curvature is
+\(\operatorname{div}n\) and \(K(X,Y)=g(\nabla_Xn,Y)\); the condition
+\(\operatorname{tr}K=0\) does not depend on this. For normal variations
+with speed \(u\) of a maximal hypersurface, \[
+ \delta\operatorname{div}n=\Delta u-(|K|^2+\operatorname{Ric}(n,n))u .                              \tag{1.2}
+\] A surface with \(\operatorname{div}n>0\) is thus a lower barrier: a
+maximal surface cannot touch it from above. Quantities of the reference
+metric carry a bar. References of the form {[}Z, F16.2{]} are to
+sections or theorems of {[}Z{]}, and {[}Z, (G.4){]} to its equations.
+
+\textbf{Order of choices.} We first choose the reference profiles, the
+accuracy and drift bounds, the outer cap and a sufficiently long
+terminal portion of the last frozen block \(F_0\). Then we choose the
+uniform parameters for \(\lambda_0\) and the construction of \(S_*\),
+followed by \(R\), \(\kappa_1\), \(\lambda_1\) and the amplitudes of the
+source of the family \(P_\lambda\), then \(\kappa\), the tolerances
+\(\eta_j\), and finally the frequency thresholds and the lengths of the
+frozen blocks of {[}Z{]}. The amplitudes are prescribed block by block,
+independently of these lengths; see Section 2.4.
+
+\section{2. The vacuum region}\label{the-vacuum-region}
+
+There are two points in the construction which require some care. The
+width of the starting charts in {[}Z, §F14.1{]} is allowed to depend on
+the stage. A common relative width of the collar must therefore be
+obtained from the geometry of the two cylinders. Also, the joining in
+{[}Z, §F14.8{]} is a geometric joining. The coordinates on the two sides
+need not match to all orders. We address both points below.
+
+Write \(\mathbf x=r\omega\), with \(\omega\in S^2\), and use \(x\) for
+the similarity variable \(r/V\). The radius \(r\) is the area radius of
+the reference metric. The time orientation is that of the physical
+future. We retain the notation \(t\) for the clock of {[}Z{]} on the two
+cylinders, and use \(t_{\rm Sch}\) for Schwarzschild time.
+
+\textbf{Proposition 2.1 (The vacuum region).} There exist constants
+\(V_1>0\), \(\delta_0>0\) and \(M<\infty\), with \(20M\delta_0<1\), a
+smooth vacuum metric \(g\) and a smooth spherically symmetric
+Einstein--massless Vlasov reference metric \(\bar g\) on \[
+ \mathcal W=
+ \{T<0,\ 0<V<V_1\}
+ \ \cup\
+ \{\mathbf x\ne0,\ |T|<4\delta_0r\}.
+\] The first set is taken in the front reference chart, and includes the
+regular axis. The coordinates on \(\mathcal W\) are \((T,\mathbf x)\).
+The surface \(\Sigma=\{T=0,\ r>0\}\) is spacelike. The point \((0,0)\)
+is omitted.
+
+The construction has the following properties.
+
+\textbf{(P1)} The covector \(dT\) and the vector \(\partial_T\) are
+timelike for both metrics, with strict uniform margins on each rescaled
+block. Throughout the collar \(|T|<4\delta_0r\), every causal curve of
+either metric satisfies \[
+                         |d\mathbf x/dT|\le M .
+\]
+
+\textbf{(P2)} In units of \(r+|T|\), the reference metric and its
+inverse have bounded \(C^5\) norms, with constants \(C_j\) on the
+enlarged block \(Q_j\cup F_j\). In the same coordinates, \[
+                         \|g-\bar g\|_{C^0}\le\eta_j .
+\] The positive tolerances \(\eta_j\) may be prescribed arbitrarily
+small in terms of the reference constants of blocks of index at most
+\(j+2\) and any further finite list of numbers fixed before the
+frequency thresholds. The fixed outer extension is included in block
+zero.
+
+\textbf{(P3)} On \(F_j\) the rescaled reference is as close as
+prescribed in \(C^5\) to the homothetic profile of parameter \(e_j\).
+The length \(|F_j|\) may be increased arbitrarily in the successive
+choice from the shallow end towards the deep end.
+
+\textbf{(P4)} Beyond the shallow end of \(F_0\) the initial data are
+continued by an outer cap. There is \(r_S>2m\), with \(m>0\), such that
+on \(r\ge r_S\), \(|T|<4\delta_0r\), \[
+ g=\bar g
+ =-\left(1-\frac{2m}{r}\right)dt_{\rm Sch}^2
+  +\left(1-\frac{2m}{r}\right)^{-1}dr^2+r^2d\omega^2,
+ \qquad T=t_{\rm Sch}.
+\] Only the collar is required over the outer extension.
+
+\textbf{(P5)} There is a chain \[
+ p_1\ll q_1\ll p_2\ll q_2\ll\cdots
+ \quad\text{in }\mathcal W\cap\{T<0\},
+ \qquad p_i,q_i\longrightarrow(0,0),
+\] with small causal diamonds, such that, writing
+\(D(p,q)=J^+(p)\cap J^-(q)\) and \(d(p,q)\) for the Lorentzian distance,
+\[
+ b(p,q)=\frac{24\,\operatorname{vol}_g D(p,q)}
+                   {\pi d(p,q)^4}-1,
+ \qquad
+                  \sum_i\sqrt{|b(p_i,q_i)|}=\infty .
+\] For every fixed \(i\), all sufficiently deep points of the axis
+belong to \(I^+(q_i)\).
+
+\textbf{Proof.} The proposition rests on the construction of {[}Z{]}. We
+use its two cylinders and its construction of vacuum initial data with
+caps, stopping before the choice of the asymptotically flat Cauchy
+surface in {[}Z, §§G.5--G.6{]}.
+
+\subsection{2.1. The reference and the outer
+cap}\label{the-reference-and-the-outer-cap}
+
+Take the path of {[}Z, Propositions A and B, §F16.2, Steps 1--4{]}. In
+the direction of evolution each block consists of a connecting stage
+\(Q_j\) followed by a frozen stage \(F_j\). The recovery time in {[}Z,
+(B.34){]} is included in the preceding stage. In particular the
+approximation on \(F_j\) holds throughout that interval. In front, by
+{[}Z, (G.1), (B.1), (B.4), (B.6){]}, \[
+ \bar g=-EH\,dV^2+2E\,dV\,dr+r^2d\omega^2,\qquad
+ E=e^\psi,\quad H=Eh,\quad h>0,
+ \qquad \frac{dr_e}{dV}=H_e .
+ \tag{2.1}
+\] Here \(r_e=Vx_e\) is the wall, \(\tau=\log V\), and
+\(t|_\Sigma=\tau\). The two reference solutions induce the same spatial
+metric and opposite second fundamental forms in their respective
+directions of evolution. The covectors are reflected according to {[}Z,
+(B.7){]}.
+
+Leave a fixed reference buffer beyond \(t_{\rm out}\), the shallow end
+of \(F_0\), and apply the outer-end construction of {[}Z, §§E.5,
+F2.6--F2.7{]}. We recall its precise effect. With \(z=\log r\) and
+\(L=1-h_\Sigma\), the spherical constraint {[}Z, (E.2){]} reads \[
+             L'+L=8\pi\rho,\qquad
+             \kappa_b=4\pi h_\Sigma^{-1/2}j_\nu .
+\] The root is prescribed in orthonormal momentum variables. In the
+outer cap it is cut off and a compactly supported even bump is added as
+in {[}Z, §E.5{]}. This keeps \(L<1\). Beyond its support \(L=2me^{-z}\)
+and \(\kappa_b=0\), where, if \(z_+\) denotes the outer junction with
+the original spherical data, \[
+  m=\frac12 e^{z_+}L(z_+)
+                   +4\pi\int_{z_+}^{\infty}e^z\rho(z)\,dz>0 .
+ \tag{2.2}
+\] Thus the spherical data there are exactly the time-symmetric
+Schwarzschild data.
+
+The same conclusion holds for the vacuum data. The three successive
+bands of {[}Z, §E.5{]} turn off the small geometric correction, the
+effective pulses and the original spherical background, respectively.
+The supported inverse {[}Z, (E.10){]} first corrects the effective
+constraints. In the vacuum correction {[}Z, (F2.17)--(F2.21){]} it is
+the old small geometric correction that is multiplied by the cutoff. The
+packet weights use the corrected root at the actual centres. The support
+assertion in {[}Z, §F2.7{]} expressly permits this construction at the
+outer end alone, keeping the entire old inner region. In particular the
+data for \(r_e<r_e(t_{\rm out})\) are unchanged, and beyond the last cap
+the correction and the packets vanish identically. The mass is the
+spherical mass (2.2).
+
+All of this is done at each finite truncation. The extended label
+domain, the short charts on the extension and their conflicts are
+included from the outset in {[}Z, §§F1.1--F1.2, F1.5{]}. The partition
+is unchanged on the protected band and its buffer. The additional
+colours used only in short charts require no switching to the long
+evolution. The common event of {[}Z, §F1.5{]} is uniform over the
+control ball {[}Z, (F14.4){]}. Consequently the labels can still be
+chosen before the controls. We allow controls already switched on to run
+to their natural ends within the buffer. The alternative cutoff with the
+compensating term preserving {[}Z, (E.3){]} is given in {[}Z, §F2.7{]}.
+The one-sided dependence, including the \(O_j(W)\) allowance for packet
+centres, is unchanged on the original region by {[}Z, Lemma F14.7 and
+Proposition F14.8{]}. Thus the recursion of {[}Z, §F16.4{]} applies
+without a further choice of labels.
+
+\subsection{2.2. The vacuum solutions and the
+limit}\label{the-vacuum-solutions-and-the-limit}
+
+On both sides of the extended surface use the starting charts of {[}Z,
+Lemma F14.1, (F14.1)--(F14.3){]}. Over the cap their reference is the
+local spherical Einstein--massless Vlasov development of the spherical
+extension, as specified at the end of {[}Z, §F2.7{]}. Its existence time
+in fixed units is independent of the frequencies. The vacuum solution in
+each such chart exists up to the prescribed time by {[}Z, Proposition
+F14.2, (F14.5){]}. The charts agree on common regions of dependence by
+{[}Z, §F3.2{]}. The artificial inner cap used to complete a short chart
+lies outside the region of dependence being read. A finite number of
+these charts covers the compact outer extension, with a positive
+relative width independent of the frequencies.
+
+On the original cylinders use {[}Z, Theorems F16.2 and F16.3{]}. The
+front solution is vacuum up to \(t_{\rm out}\). On the rear side the
+auxiliary source is supported in \(y\le -N^{-1/4}\), whereas the
+reference cone is \(y=0\) and the wall is \(y=1\) in the normalization
+of {[}Z, §B.6{]}. Thus the whole region between the cone and the wall is
+available. On this region the reference is the genuine solution of
+Proposition B of {[}Z{]}. The artificial continuation of the reference
+inside the rear cone in {[}Z, §B.7{]} will not be used.
+
+We pass to the limit at fixed positive scales. The estimates {[}Z,
+Theorem F16.5, (F16.14){]} and the diagonal subsequence of {[}Z, Theorem
+F16.6{]} give smooth convergence on both closed cylinders over compact
+clock intervals. The same subsequence can be refined to include the
+outer cap. Indeed, the local initial estimates {[}Z, (F2.13) and the
+paragraph following it{]} hold at every fixed order with constants
+depending on the local frequency and independent of the truncation
+depth. The proof of {[}Z, §F2.6{]} gives these estimates also for the
+supported correction. The low-order bound on the short charts follows
+from {[}Z, (F14.5){]}, and {[}Z, Lemma F16.4{]} propagates every higher
+order, exactly as in part (ii) of the proof of {[}Z, Theorem F16.5{]}.
+For the spherical extension the corresponding bounds follow from {[}Z,
+Proposition B, §B.6{]} and the fixed smooth extension and local Cauchy
+construction of {[}Z, §§E.5, F2.7{]}. This proves the asserted
+compactness on the cap, including convergence of its Schwarzschild mass.
+Positivity persists in the limit by (2.2), since the fixed nonzero even
+bump in the outer cap contributes a positive lower bound to the
+integral, independently of the truncation depth.
+
+In the units of {[}Z{]} the whole closed ball satisfies \[
+                         |g-\bar g|\le 2N^{-.299}
+ \tag{2.3}
+\] by {[}Z, Theorem F16.6 and the paragraph following (F16.16){]}. The
+same estimate, allowing a fixed chart constant, holds on the short
+charts of the cap by {[}Z, (F14.5){]} and the derivation of (F16.16)
+there. In the Schwarzschild region uniqueness gives the exact
+Schwarzschild development of the exterior data. Increasing \(r_S\) and
+decreasing the relative width, its domain of dependence contains the
+stated exterior collar.
+
+\subsection{2.3. The time coordinate and a common
+collar}\label{the-time-coordinate-and-a-common-collar}
+
+We give details of the uniformity at the wall. In a frozen profile put
+\(W=-w|_\Sigma=1/h_\Sigma\), using the notation of {[}Z, §A.1{]}. The
+numbers \(W\) are bounded above and below away from zero by {[}Z, (A.4),
+§§A.3--A.4, B.2{]}. The angular windows may be taken in
+\(5/2\le k\le7/2\) by {[}Z, §B.6{]}. At the wall \(\rho=0\) in the
+notation of (A.1), and the two flux measures agree, with uniformly
+bounded total mass by the initial formula in {[}Z, §A.4{]}. On a common
+short interval of the diagonal radial variable of (A.1), \(w\) stays
+negative and bounded away from zero. The coefficients \(\zeta_k^{\pm1}\)
+and all their fixed-order derivatives in \(w\) are bounded there. The
+equations (A.1), applied to the flux measures with their total variation
+norms, consequently give common bounds of every fixed finite order on a
+smaller interval. This argument uses no derivatives of the angular
+density in \(k\).
+
+By {[}Z, (A.2){]}, \((\log x)'=\rho-1\) and \(H/x=1+\rho\). It follows
+that on a common strip \[
+                1-\epsilon<r/r_e(V)\le1
+ \tag{2.4}
+\] the metric in coordinates \((R,r,\omega)\), \(R=r_e(V)\), has
+uniformly bounded and non-degenerate rescaled coefficients. Indeed its
+radial part is \[
+             -\frac{EH}{H_e^2}\,dR^2
+                    +2\frac E{H_e}\,dR\,dr .
+\] At the wall both coefficients \(EH/H_e^2\) and \(E/H_e\) equal
+\(1/h_\Sigma\). The strip stays a uniform distance from the similarity
+cone, where \(\rho=1\). The same assertions, with slightly weaker
+bounds, hold on both sides of the slowly varying reference by {[}Z,
+Proposition B, §§B.4--B.6{]}, taking the errors sufficiently small on
+each enlarged stage. In particular this gives common bounds in a fixed
+number of derivatives near the wall. It is here that we use the freedom
+to prescribe the accuracy of the reference separately on every stage.
+
+For the front time coordinate take \(f\) and \(u_e\) of {[}Z, §B.6{]},
+so that \[
+ u=\log V+\log f(x),\qquad t=u_e^{-1}(u),
+ \qquad A=r_e(e^t).
+\] Here \(r_e\) is regarded as a function of \(V\). The function \(A\)
+increases towards the physical past, \(dA\) is timelike, and \(A=r\) on
+\(\Sigma\). Near the axis \(u=\log(V-r)\), so \(A\) is smooth in the
+regular central chart. Put \(q=r/A\). At the wall \(d(r-A)\) is timelike
+and \(\partial_A|_r\) is timelike. These assertions hold with common
+strict margins on \(1-\epsilon'<q\le1\), for some \(\epsilon'>0\). To
+see the uniformity, write \(b_1=-f'/f\) as in {[}Z, §B.6{]}. Then \[
+ dA=\frac{A}{V}\frac{H_e(t)/x_e(t)}
+                         {1-b_1(x_e(t))\dot x_e(t)}
+             \big((1+xb_1(x))\,dV-b_1(x)\,dr\big).
+\] In this formula the wall quantities are evaluated at clock time
+\(t\). At the wall, \[
+ d(r-A)=
+ \frac{1+x_eb_1(x_e)}{1-b_1(x_e)\dot x_e}\,(dr-H_e\,dV).
+\] The multiplier is uniformly bounded above and below by the choice of
+\(b_1\) and the slow variation in {[}Z, §B.6{]}. The bounds just proved
+on (2.4) give the assertion on a common smaller strip.
+
+Choose a smooth nondecreasing function \(\chi\) on \([0,1]\), equal to
+zero for \(q\le1-\epsilon'\) and to one near \(1\), and set \[
+ G(q)=\int_q^1\chi(v)\,dv,\qquad T=-A G(r/A).
+ \tag{2.5}
+\] Thus \(T=r-A\) near the wall and \(T\) is a negative constant
+multiple of \(A\) near the axis. Moreover \[
+ dT=\chi(q)d(r-A)
+          +\big(G(q)-(1-q)\chi(q)\big)d(-A).
+\] Both coefficients are nonnegative and they do not vanish
+simultaneously. The first term is used only in the strip where
+\(d(r-A)\) is timelike. This proves that \(dT\) is timelike everywhere.
+At fixed \(r\) the time lines are the \(V\) lines, which are timelike by
+(2.1).
+
+In the notation \(s=-t\), (2.5) is \(T=-VF(s,x)\), with \[
+ a(s)=\frac{x_e(-s)}{f(x_e(-s))},\qquad
+ F(s,x)=a(s)f(x)\,G\!\left(\frac{x}{a(s)f(x)}\right).
+\] It has \(F>0\) in front, \(F=0\) on the wall and \(F_x<0\). For a
+frozen profile timelikeness is equivalently \[
+                     2F+(H-2x)F_x>0 .
+\] For the varying profile the preceding differential calculation
+includes the derivatives of the parameters. The bound
+\(|t-\log V|\le|\log f_\infty|\) of {[}Z, §B.6{]} allows us to choose
+\(V_1\) with a fixed margin inside the shallow end of the front
+cylinder.
+
+Extend the reference coordinates smoothly across \(\Sigma\), retaining
+\(r\) as area radius. One explicit construction is to continue the front
+null label \(R\) by the radial null characteristics on the rear side,
+with boundary value \(R=r\) on \(\Sigma\). Their transversality and the
+bounds on (2.4) give a common strip with bounded coordinate changes and
+inverses, by the ordinary differential equation for the characteristics.
+The reference jets agree by the reflected Cauchy data {[}Z, (B.7){]} and
+local uniqueness. Extend (2.5) by its near-wall formula in this chart.
+On the compact outer extension use the same construction locally and
+interpolate the time functions to \(t_{\rm Sch}\) with radial cutoffs.
+They all vanish on \(\Sigma\) and have differentials there which are
+positive multiples of the same timelike conormal. After shrinking the
+collar the interpolation preserves both timelikeness assertions.
+
+For the vacuum metric the joining is that of {[}Z, §F14.8{]}. In
+geodesic normal coordinates the data \((q,k)\) determine all the normal
+jets by \(R_{ij}=0\), and hence the two sides join smoothly. We record
+why this joining preserves the required zeroth-order comparison in the
+reference coordinates. Keep the front coordinates. In the smooth joined
+manifold extend them a short distance onto the rear side, using the
+normal chart, and compare this extension with the original rear
+coordinates. Their transition fixes \(\Sigma\) pointwise. Its tangential
+differential is the identity there, and its normal differential differs
+from the identity by at most \(C_j\|g-\bar g\|_{C^0}\) on \(\Sigma\),
+since the unit normals and the lapse and shift are algebraic functions
+of the metric. Interpolate this transition to the identity in a
+sufficiently thin rear strip. Indeed, if the thickness is \(l\), the
+displacement throughout the strip is at most
+\(C_j l\|g-\bar g\|_{C^0}\), with an arbitrarily small additional
+multiple of \(l\) by continuity. Differentiating a cutoff of scale \(l\)
+therefore costs only the corresponding zeroth-order error. The strip may
+be chosen separately on compact annuli with bounded overlap, and may be
+arbitrarily thin. This gives smooth joined coordinates with the
+comparison (2.3) up to a block constant. No uniform bound for
+derivatives of the vacuum metric is required in this argument.
+
+The common reference strip, the vacuum part of the rear cylinder and the
+fixed outer short charts now contain \(|T|<4\delta_0r\) for one
+\(\delta_0>0\). The reference cones in these coordinates have a common
+finite speed bound there by (2.4)--(2.5) and the exterior formula. The
+same holds for \(g\) upon imposing a sufficiently small zeroth-order
+error. Enlarge the bound to \(M\) and decrease \(\delta_0\) so that
+\(20M\delta_0<1\). This proves (P1) and (P4).
+
+\subsection{2.4. Choice of the additional
+tolerances}\label{choice-of-the-additional-tolerances}
+
+We specify the additions to {[}Z, §F16.2{]}. In Step 4 include the
+following finite requirements on each enlarged stage.
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  Prescribe the \(C^5\) profile accuracy on the frozen stage and the
+  accuracy needed for the common reference strip and the coordinate
+  changes above.
+\item
+  Include the rescaled \(C^5\) bounds for the reference and its inverse,
+  the coordinate comparison constants, the timelike margins and the
+  allowable perturbation of the collar cones.
+\item
+  In block zero include the outer buffer, cap, starting charts,
+  additional colours and their fixed propagation and support constants.
+\end{enumerate}
+
+These choices are made together with the recovery times and before the
+thresholds. The reference bounds in the new coordinates follow from
+{[}Z, Proposition B, §§B.5--B.6{]}. On each stage \(r+|T|\) is
+comparable with \(e^t\), with stage-dependent constants, by (2.5) and
+the construction of the clock. Thus the bounds are independent of the
+dwell length. Include the new constants and their required reciprocals
+in the nondecreasing \(B_j\) of Step 4.
+
+In making the choices of Section 3 we use bounds that are uniform over
+the admissible lengths of the frozen intervals and over the truncations.
+Reserve a fixed terminal portion of \(F_0\), sufficiently long for the
+construction of \(S_*\), and fix its shallow endpoint in the clock
+coordinate. On this portion and on the outer extension the reference
+bounds, the spacelike margins and the finite comparison estimates are
+uniform, so \(\lambda_0,R,\kappa_1\) and \(\lambda_1-\lambda_0>0\) can
+be chosen uniformly. In particular the gap in (3.15) has a uniform
+positive lower bound, since \(v(0)\) is bounded below and
+\(-\bar g(\partial_T,\bar n)\) is bounded above on the compact part in
+question. The smallness requirements on \(\kappa\) can likewise be
+imposed uniformly, by Section 3.7 and the Schwarzschild estimates.
+
+For the source of Section 3.6 prescribe in advance a decreasing sequence
+of positive amplitudes, small enough on each enlarged block for all
+estimates there. In the front chart
+\(\sqrt{r^2+T^2}=A\sqrt{q^2+G(q)^2}\), where the last factor has common
+positive upper and lower bounds, and in the collar this scale is
+comparable with \(r\). So the depth intervals of the blocks can be
+marked by the negative logarithms of their junction radii on \(\Sigma\),
+with bounded enlargements. Reserve sufficient common frozen length at
+the junctions. After the lengths have been fixed, interpolate the
+prescribed amplitudes monotonically over intervals of fixed depth width,
+using the smaller amplitude on the enlarged overlaps. The upper bounds
+for \(\varepsilon+|\varepsilon'|\) and the positive lower bound for
+\(\varepsilon\) on each block obtained in this way do not depend on its
+length. These lower bounds are used in choosing the tolerances for
+Section 7. Only the position of the transitions depends on the lengths.
+
+In Step 5, after fixing the additional finite parameters in (P2),
+increase \(X_j\) so that, besides {[}Z, (F16.7){]}, the estimate (2.3),
+with all coordinate comparison constants, is smaller than \(\eta_j\) and
+the margins in (P1). Impose the same requirements on overlaps, using the
+smaller of the adjacent tolerances. The fixed additional windows of the
+cap contribute only a fixed multiple of the failure probability in block
+zero, which is absorbed by increasing \(X_0\). All these are finitely
+many lower bounds at each stage. Dependence on the reference constants
+through block \(j+2\) is harmless since the entire sequence \(B_j\) is
+fixed before the thresholds.
+
+Finally {[}Z, (F16.8){]} imposes only lower bounds on \(P_j=|F_j|\). The
+dwell may be increased by arbitrary integer multiples of the
+control-block length {[}Z, §B.6{]}. The positive lower bound
+\(\underline\kappa_j\) for the logarithmic frequency slope gives an
+upper bound for the sum of the failure probabilities that is independent
+of this increase, as shown in consequence 2 of {[}Z, §F16.2{]}. The
+recovery and history estimates have the same independence by {[}Z, Lemma
+F16.1 and (F16.9){]}. This proves (P2) and (P3).
+
+\subsection{2.5. The chain}\label{the-chain}
+
+Apply {[}Z, §G.2{]} in the frozen blocks contained in \(V<V_1\). Denote
+the frozen model in block \(j\) by \(\bar g_j^{\rm hom}\). By {[}Z,
+§B.8, (G2){]} its homothetic line at \(x=x_0\) is timelike and its unit
+tangent \(e\) satisfies
+\(\operatorname{Ric}_{\bar g_j^{\rm hom}}(e,e)>0\), while its scalar
+curvature vanishes. The small-diamond formula {[}Z, (G.5){]} gives a
+pair of endpoints with \(b>2b_j>0\) in the model. The comparison by
+slightly wider and narrower cones in {[}Z, §G.2{]} gives \(b\ge b_j\)
+for the actual metric. The enlarged boxes and the speed bound there
+ensure that the diamonds remain inside the boxes.
+
+Reserve \(\lceil b_j^{-1/2}\rceil\) separated homothetic copies on
+\(F_j\), as required already in {[}Z, §F16.2, Step 5{]}. The timelike
+radial paths of {[}Z, §G.2{]} connect each copy to the axis on both
+sides. Joining successive copies along the axis gives {[}Z, (G.6){]},
+and each block contributes at least one to the sum in (P5). The boxes
+tend to the tip by {[}Z, §B.8, (G1){]} and (2.5). Since \(T\) is a time
+function, adjoining the rear collar does not change these diamonds.
+Finally, the future end of the path through each \(q_i\) reaches the
+timelike axis. Following the axis towards the tip shows that \textbf{all
+sufficiently deep axis points belong to \(I^+(q_i)\)}. This proves (P5)
+and completes the proof. \(\square\)
+
+\section{3. Reference graphs}\label{reference-graphs}
+
+This section concerns the reference metric only. We construct a complete
+maximal graph \(S_*\), a one-parameter family of graphs \(P_\lambda\)
+with small positive mean curvature whose points on the axis run into the
+tip, and a positive function on \(S_*\) that serves for barriers. All
+graphs are spherically symmetric, so everything reduces to ordinary
+differential equations.
+
+\textbf{Lemma 3.1.} \emph{The reference solution in Proposition 2.1 can
+be chosen to have the following properties. Fix
+\(0<\delta _1\ll\delta _0\).}
+
+\emph{(i) There is a complete spherically symmetric spacelike maximal
+hypersurface} \[
+ S_*=\{T=T_*(r)\}\subset\mathcal W
+\] \emph{for \(\bar g\), with \(T_*(0)=-\lambda _0\), where the axis
+point belongs to \(F_0\). It crosses the front similarity cone
+transversally and satisfies} \[
+ |T_*(r)|\le\delta _1r\quad(r\ge r_1),\qquad
+ T_*(r)=t_\infty+O_\infty(r^{-1})
+\] \emph{at the Schwarzschild end.}
+
+\emph{The graph lies in \(T<0\) before it enters the collar and
+satisfies \(T_*(r)\le\delta_1r\) for every \(r\ge0\).}
+
+\emph{(ii) For every sufficiently large fixed \(R\) in the Schwarzschild
+end there are \(\lambda _1>\lambda _0\), a smooth positive function
+\(\varepsilon\) of the depth \(s=-\log\sqrt{r^2+T^2}\) of the position,
+and a continuous family of spherically symmetric spacelike graphs} \[
+ P_\lambda=\{T=\varphi_\lambda(r),\ 0\le r\le R\},
+ \qquad 0<\lambda\le\lambda _1,
+\] \emph{such that, with the future unit normal,} \[
+ \begin{gathered}
+ \varphi_\lambda(0)=-\lambda,\qquad
+ \overline{\operatorname{div}}\bar n
+       =\frac{\varepsilon(s)}{\sqrt{r^2+T^2}}>0,\\
+ |\varphi_\lambda(r)|\le\delta _1r\quad(r\ge C_j\lambda),
+ \qquad |\varphi_\lambda(R)|\le R/10,\qquad
+ \varphi_{\lambda _1}<T_*\quad(0\le r\le R).
+ \end{gathered}                                                     \tag{3.1}
+\] \emph{All these graphs lie in \(\mathcal W\). Before they enter the
+collar they have \(T<0\), and in particular
+\(\varphi_\lambda(r)\le\delta_1r\) for all \(0\le r\le R\). Here \(j\)
+is the block containing the axis point. For any prescribed
+\(\kappa_1>0\) the choice can be made so that in addition} \[
+ \varphi_\lambda\ge T_*-\kappa_1\qquad(0\le r\le R,\ 0<\lambda\le\lambda_1).                          \tag{3.2}
+\] \emph{The family extends continuously to \(\lambda=0\) on compact
+subsets of \(0<r\le R\). The spacelike margins are uniform on each fixed
+block of the position in the rescaled coordinates.}
+
+\emph{(iii) Write \(\bar h,\bar K\) for the induced metric and second
+fundamental form of \(S_*\). For \(0<\beta<1\) there is a smooth
+positive function \(b\) on \(S_*\) satisfying} \[
+ -\bar\Delta b=w,\qquad w=(1+r^2)^{-1-\beta/2}.
+\] \emph{For all sufficiently small \(\kappa>0\) the normal graphs
+\(S_*^\pm\) of heights \(\pm\kappa b\) are spacelike and satisfy} \[
+ \left.\overline{\operatorname{div}}\bar n\right|_{S_*^+}
+       \le-\tfrac12\kappa w,\qquad
+ \left.\overline{\operatorname{div}}\bar n\right|_{S_*^-}
+       \ge \tfrac12\kappa w,                                      \tag{3.3}
+\] \emph{where the inequalities are pulled back to \(S_*\) by the normal
+parametrisation. The same inequalities hold when \(w\) is evaluated at
+the area radius of the displaced point.}
+
+\textbf{Proof.} We first study the maximal equation at a fixed
+homothetic profile. We then obtain estimates on a collar of \(\Sigma\)
+which are independent of the lengths of the frozen and connecting
+intervals.
+
+\subsection{3.1. The frozen profiles}\label{the-frozen-profiles}
+
+In the notation of {[}Z, (A.1)--(A.2){]} write \[
+ \bar g=e^{-2s}\{A^2(-ds^2+dz^2)+\mathcal R^2d\omega^2\},
+ \quad \rho=\mathcal R'/\mathcal R,\quad
+ w_A=A^2/\mathcal R^2,\quad \mathcal E=A'/A .
+\] Thus \(A^2\) is signed, \(\mathcal E\) is the flux denoted by \(E\)
+in Section A of {[}Z{]}, and \[
+ r=e^{-s}\mathcal R,\qquad V=e^{z-s},\qquad
+ h=(\rho^2-1)/w_A,\qquad H=x(1+\rho).
+\] On the exterior we translate \(z\) so that \(\Sigma=\{z=0\}\) and the
+front side is \(z>0\). Put \(W=-w_A(0)=h_\Sigma^{-1}\).
+
+We record two properties of the exterior profiles: \[
+                 1\le W\le 19/8,\qquad
+                 0<\rho(z)<1\quad(z>0).                          \tag{3.4}
+\] Indeed, at \(\Sigma\), {[}Z, (A.1){]} gives \[
+ 2\int\zeta_k\,dC=W-1,\qquad
+ \rho'(0)=1-\int(\zeta_k+\zeta_k^{-1})\,dC>0,
+\] where the strict inequality is proved in {[}Z, B.2, following
+(B.8){]}. In particular \(W<3\). The windows can be taken in
+\(5/2\le k\le7/2\) by {[}Z, B.6{]}. Hence
+\(\zeta_k^{-2}=k/(k+W)\ge5/11\), and \[
+ 1>\frac{W-1}{2}\left(1+\frac5{11}\right).
+\] This proves the asserted uniform bound, including in the limit
+\(a\to0\).
+
+For the second assertion, first take the one-point spectrum. At every
+zero of \(\rho\), putting \(D=-w_A\), {[}Z, (A.1){]} gives \[
+ \rho'=c_e(D)=\frac{12-3D-D^2}{2(3+D)},\qquad
+ D'=2D(\mathcal E-\rho).
+\] The function \(c_e\) is strictly decreasing, and \(\mathcal E>0\) for
+\(z>0\) in a nonvacuum profile, by the two transport equations in (A.1).
+At a first return to zero we would have \(\rho'\le0\). In case of
+equality, differentiating the equation
+\(\rho'=c_e(D)+O(\rho^2+\rho\mathcal E)\) gives \(\rho''=c_e'(D)D'<0\),
+which is incompatible with arrival from positive values. In case of
+strict inequality, \(D\) increases while \(\rho<0\), and a return to
+zero is impossible. This contradicts \(\rho\to1\) at the cone. For the
+flat profile the assertion follows from \(\rho=\tanh z\). On each
+compact portion of the one-point curve the strict initial derivative,
+positivity on compact subintervals of \(z>0\), and convergence to \(1\)
+in the cone tail persist under sufficiently narrow angular smoothing by
+{[}Z, A.4, (A.7){]}. We impose this additional smallness when choosing
+the windows in {[}Z, A.6{]}. The upper bound \(\rho<1\) is part of
+Proposition A of {[}Z{]}.
+
+The same bound \(1\le h_\Sigma^{-1}<3\) holds on the slowly varying
+solution and its cap. In fact the approximation may be taken so accurate
+that \(h_\Sigma>2/5\) on all the stages. The upper bound
+\(h_\Sigma\le1\) follows by integrating {[}Z, (B.6){]} from the flat
+centre of each truncation and passing to the limit. For the cap write
+\(\sigma=\log r\) and \(D=1-h_\Sigma\). The spherical constraints {[}Z,
+(B.6)--(B.7){]} give \[
+ D_\sigma+D=8\pi\rho_b,\qquad
+ \kappa_b=4\pi h_\Sigma^{-1/2}j_\nu .
+\] At the last frozen profile \(8\pi\rho_b=1-h_\Sigma<3/5\), with a
+strict margin by (3.4). Use the outer taper of {[}Z, E.5{]}, cutting off
+the root in orthonormal momentum coordinates and taking the additional
+even bump with \(8\pi\rho_b<1/2\). Thus \(0\le8\pi\rho_b<3/5\)
+throughout the cap. Integration preserves \(0\le D<3/5\). The momentum
+of the cutoff part is as small as desired, since it is the original
+momentum multiplied by the square of the cutoff. The additional bump has
+zero momentum.
+
+\subsection{3.2. From the axis through the
+cone}\label{from-the-axis-through-the-cone}
+
+Inside the cone write the maximal surface as \(s=s(z)\). Its volume
+density, with the spherical factor suppressed, is \[
+ e^{-3s}|A|\mathcal R^2\sqrt{1-s'^2}.
+\] Writing \(B=\operatorname{arctanh}s'\), the Euler equation is \[
+ B'=3-(\mathcal E+2\rho)\tanh B,\qquad s'=\tanh B.                 \tag{3.5}
+\] In the flat core the regular solution is \(s=s_0+\log\cosh z\).
+Equation (3.5) continues it on every finite interior interval. By {[}Z,
+(A.1), (A.7) and A.5{]}, for some \(c>0\), \[
+ \mathcal E+2\rho=3-a+O(e^{-cz}),\qquad
+ w_A\sim c_0e^{-2az},\qquad h\longrightarrow h_c>0,
+\] where \(a=1-E_0>0\) and \(c_0>0\). Eventually \(B'\ge a/2\), and
+integration of (3.5) now gives \(B=az+B_\infty+o(1)\). Consequently \[
+ V=e^{z-s}\longrightarrow V_c\in(0,\infty),\qquad
+ r\longrightarrow V_cx_c,\qquad
+ \rho-1\sim\tfrac12h_cc_0e^{-2az}.
+\] Since \(r_z=r(\rho-\tanh B)>0\), we have \[
+ \frac{dV}{dr}=\frac{1-\tanh B}{x(\rho-\tanh B)}
+                \longrightarrow\ell,\qquad 0<\ell<1/x_c .
+\] In the regular metric \(-EH\,dV^2+2E\,dVdr+r^2d\omega^2\) the radial
+squared length at the crossing is \(E_c\ell(2-H_c\ell)>0\), since
+\(H_c=2x_c\). Moreover \(dx/dr=(1-x_c\ell)/V_c>0\) there. The spacelike
+graph equation in \((V,r)\) is a regular second-order equation at this
+point and continues the solution transversally across the cone. We use
+this argument only on the strong stages, where {[}Z, A.5 and Proposition
+B{]} give more than the required two derivatives across the cone.
+
+\subsection{3.3. The exterior orbit}\label{the-exterior-orbit}
+
+On the exterior put \(y=-s\) and \[
+ U(z)=\log(|A|\mathcal R^2),\qquad B=-\operatorname{arctanh}z_y .
+\] The volume density is \(e^{3y+U}\sqrt{1-z_y^2}\). Its Euler equation
+and the resulting energy identity are \[
+ \begin{split}
+ z_y&=-\tanh B,\qquad B_y=U'(z)-3\tanh B,\\
+ \frac d{dy}(\log\cosh B+U(z))&=-3\tanh^2 B .
+ \end{split}    \tag{3.6}
+\] Here \(y\) increases outwards, since \(d\log r/dy=1-\rho\tanh B>0\).
+
+For the moment extend the exterior profile by time reflection at
+\(\Sigma\). By (3.4), \(U'=\mathcal E+2\rho>0\) on \(z>0\). The function
+\(U\) is even and tends to infinity at both ends, by the cone
+asymptotics. Starting at any finite exterior point, (3.6) confines the
+orbit to a compact set. It continues for all increasing \(y\), with
+\(r\to\infty\). On any limiting orbit the energy is constant, so \(B=0\)
+and then \(U'=0\). Thus \[
+                         (z,B)\longrightarrow(0,0).               \tag{3.7}
+\]
+
+In fact the orbit remains strictly on the front side. Let
+\(D=\partial_s\) be the homothetic vector field, future directed at the
+axis, and let \(v=-\bar g(D,\bar n)\). Homotheties preserve maximality.
+The first variation formula therefore gives \[
+ \Delta v=(|K|^2+\overline{\operatorname{Ric}}(\bar n,\bar n))v.
+                                                                    \tag{3.8}
+\] The coefficient is nonnegative by the massless Einstein--Vlasov
+equation. In the induced metric \(A_1^2dr^2+r^2d\omega^2\) this reads \[
+ (r^2v'/A_1)'=r^2A_1(|K|^2+\overline{\operatorname{Ric}}(\bar n,\bar n))v .
+\] Regularity at the axis and \(v(0)>0\) imply \(v'\ge0\) and
+\(v\ge v(0)\) by integration up to any putative first zero. The field is
+regular at the cone, where \(D=-(V\partial_V+r\partial_r)\). On the
+exterior \(D=-\partial_y\), so \(z_y\) cannot vanish. Its sign on
+entering the exterior is negative, since \(z\) decreases from infinity.
+In conjunction with (3.7) this proves \(z>0\) at every finite point.
+
+Finally, (A.1) gives \[
+ U''(0)=2-2\int\zeta_k\,dC=3-W .
+\] It follows from (3.6) that the linearised height equation is \[
+                     z_{yy}+3z_y+(3-W)z=0.                        \tag{3.9}
+\]
+
+\subsection{3.4. Passage along the slowly varying
+solution}\label{passage-along-the-slowly-varying-solution}
+
+On a two-sided collar of \(\Sigma\) let \(u\) be the signed proper time
+along the lines of constant area radius, measured from \(\Sigma\)
+towards the future, and put \[
+                 p=u/r,\qquad \sigma=\log r,\qquad q=p_\sigma+p .
+\] These coordinates are available on each enlarged compact stage since
+\(h_\Sigma>0\). We use them only in the collar. In a frozen profile
+\(p\) is a smooth function of \(z\) with nonzero derivative at zero, and
+\(\sigma=y+\log\mathcal R(z)\) has \(\sigma_y=1\) at the equilibrium.
+Thus (3.9) is also the linearised equation for \(p\) with independent
+variable \(\sigma\).
+
+Write \(Y=(p,q)\). On each compact stage the equation with prescribed
+mean curvature \(f\) takes the form \[
+ Y_\sigma=
+ \begin{pmatrix}-1&1\\ W-1&-2\end{pmatrix}Y+G(\sigma,Y),           \tag{3.10}
+\] where \(W\) is the value at the current frozen profile. On a
+sufficiently small ball \(|Y|\le d_j\) we have \[
+ \begin{split}
+ |G(\sigma,0)|&\le C_j(\eta_j^*+\|rf\|_\infty),\\
+ \operatorname{Lip}_Y G&\le C_j(d_j+\eta_j^*+
+                                  \|rf\|_{\mathrm{Lip}}).
+ \end{split}                                                       \tag{3.11}
+\] Here \(\eta_j^*\) denotes the reference approximation error and the
+speed of variation, and the source norm is taken in the rescaled collar
+coordinates. Indeed the radial volume density is \(r^2\) times the
+square root of the squared length of the radial graph tangent. Its
+second derivative in the slope is strictly negative on compact subsets
+of the spacelike region. Solving the mean curvature equation for the
+second derivative and Taylor expanding gives (3.10)--(3.11). The
+requisite two-sided approximation follows from {[}Z, (B.6)--(B.7),
+(B.25)--(B.28), (B.34) and B.6{]}, using the common initial surface and
+proper time on both sides. In particular the estimates hold on the
+connecting intervals as well as on the frozen ones.
+
+There is a common quadratic estimate. For the linear part of (3.10), \[
+ \tfrac12(|Y|^2)_\sigma=-p^2-2q^2+Wpq\le-c|Y|^2
+\] with an absolute \(c>0\) by (3.4). Decrease \(d_j\) and then the
+errors and source norms in (3.11). We obtain \[
+ \begin{split}
+ (|Y|)_\sigma&\le-c_1|Y|+C_j(\eta_j^*+\|rf\|_\infty),\\
+ (|Y-\widetilde Y|)_\sigma&\le-c_1|Y-\widetilde Y|
+ \end{split}    \tag{3.12}
+\] for two solutions with the same source, with \(c_1>0\) independent of
+the stage. The inequalities at zeros are understood in the upper
+derivative sense.
+
+Choose the radii \(d_j\) nonincreasing towards greater depth, small
+enough that the corresponding balls have a strict spacelike margin and
+imply \(|T|\le\delta _1r\). At a junction use the smaller radius on the
+overlap. Require the last term in the first inequality of (3.12) to be
+at most \(c_1d_j/4\). Solutions entering with \(|Y|\le d_j/2\) then stay
+in that ball until they enter the next shallower stage, where the
+permitted radius is at least as large. These estimates are independent
+of the lengths of the intervals.
+
+We explain the entry into these balls, in particular for axis points in
+connecting intervals. On each enlarged compact stage, rescale the axis
+value to unit size. The frozen solutions just constructed depend
+continuously on the profile up to every finite radius, including the
+transversal cone crossing. By (3.7), (3.12) for the frozen equation and
+compactness of the parameter interval, there is a common finite radius
+by which all these solutions have entered \(|Y|<d_j/8\). Up to that
+radius the graphs lie strictly on the front side and have a common
+positive spacelike margin. All these assertions on finite segments
+persist, with \(d_j/8\) replaced by \(d_j/2\), under sufficiently small
+reference errors, drift and rescaled source.
+
+For clarity, the continuous dependence at the centre follows directly in
+the flat core. In future Minkowski time \(t_c=r-V\), writing the graph
+as \(t_c=l(r)\), its equation is \[
+ \frac{r^2l'}{\sqrt{1-l'^2}}
+       =\int_0^r s^2 f(l(s),s)\,ds .                              \tag{3.13}
+\] The regular initial value is the axis value of \(t_c\). The integral
+equation obtained by solving for \(l'\) is locally contractive on a
+sufficiently short interval. Away from the axis ordinary continuous
+dependence applies. The source in (3.1) is smooth away from the missing
+tip, so the graphs are smooth, also at the regular axis.
+
+The preceding finite comparisons use only a bounded interval of the
+logarithmic scale on each enlarged stage. Choose the drift small enough
+on these intervals and the common frozen intervals at junctions longer
+than the comparison intervals of both neighbours. This is allowed by
+{[}Z, B.6{]}. An axis point close to a junction can then be compared on
+the union of the two adjacent stages, using their common endpoint
+profile when the comparison meets the junction. The entry radii are at
+most \(C_j\lambda\), upon returning to the original coordinates. The
+constants include the comparisons of axis time, \(V\) and the radius at
+\(\Sigma\) on the enlarged stage; these comparisons follow from {[}Z,
+(B.4), (B.6) and B.6{]}. We reserve enough length in each common frozen
+interval that entry takes place no farther than the adjacent shallower
+stage. In particular the entry radii tend to zero as the axis points
+tend to the tip. This construction proves the asserted spacelike margins
+both before entry and in the collar.
+
+\subsection{3.5. The cap and the Schwarzschild
+end}\label{the-cap-and-the-schwarzschild-end}
+
+The outer cap has fixed finite length in \(\sigma\). There we use the
+equation in the same collar coordinates, without the slow variation
+estimate. Its right-hand side is uniformly Lipschitz on a fixed small
+spacelike ball. At \(Y=0\) it is bounded by \[
+                         C(|\kappa_b|+|rf|),
+\] since the angular second fundamental form of \(\Sigma\) vanishes and
+its radial principal curvature has absolute value \(|\kappa_b|/r\). The
+taper described above makes \(\kappa_b\) arbitrarily small. The ordinary
+finite-interval Gronwall estimate therefore keeps the solution in any
+prescribed small collar ball if its incoming state and the source are
+sufficiently small. We impose the required incoming bound in the choice
+of \(d_0\). This argument permits the variation of \(W\) on unit scale
+in the cap.
+
+Here and in the calculations at the end below, \(t=t_{\rm Sch}\). In
+Schwarzschild coordinates put \(a_S=1-2m/r\). The equation has the first
+integral \[
+ P=\frac{r^2a_S t'}{\sqrt{a_S^{-1}-a_S(t')^2}},\qquad
+ P'=r^2 f,\qquad
+ t'=\frac{P}{a_S\sqrt{r^4a_S+P^2}}.                               \tag{3.14}
+\] Indeed the radial component of the future normal is \(P/r^2\). For
+\(f=0\) this gives \(t=t_\infty+O_\infty(r^{-1})\). For
+\(|f|\le\varepsilon_0/r\) it gives \[
+ |P(r)|\le |P(r_S)|+\tfrac12\varepsilon_0(r^2-r_S^2).
+\] Thus small incoming relative height and slope and sufficiently small
+\(\varepsilon_0\) preserve \(|t|\le\delta _1r\) and a strict spacelike
+margin throughout the end.
+
+Reserve a sufficiently long terminal portion of \(F_0\) and choose the
+axis point \(-\lambda_0\) in its interior, so far below the shallow
+cutoff that the finite comparison up to entry, also for nearby axis
+values, takes place in \(V<V_1\). For deeper axis values the same margin
+is ensured by the common frozen lengths in Section 3.4. After entry the
+bound \(|T|\le\delta_1r\) places the graphs in the second part of
+\(\mathcal W\). Applying the construction with \(f=0\) gives \(S_*\).
+Its centre is regular, and its induced radial metric coefficient tends
+to one at infinity by (3.14), proving completeness.
+
+\subsection{3.6. The family and its
+ordering}\label{the-family-and-its-ordering}
+
+First vary the axis value near \(-\lambda _0\) with \(f=0\), in the
+actual reference metric, up to the fixed radius \(R\). Denote the
+resulting maximal graphs by \(T_\lambda\). Their existence on this
+compact interval follows from the strict margins already proved. The
+normal component of the variation in the direction of decreasing
+\(\lambda\) is \[
+ v=(-\partial_\lambda T_\lambda)
+                   (-\bar g(\partial_T,\bar n)).
+\] It satisfies (3.8), with \(v(0)>0\). The same radial integration
+gives \(v\ge v(0)>0\). Hence \(\partial_\lambda T_\lambda<0\) throughout
+the interval. With \(\kappa_1\) already fixed, choose
+\(\lambda _1>\lambda _0\) sufficiently close to \(\lambda _0\) that
+\(T_{\lambda_1}\ge T_*-\frac12\kappa_1\) on \([0,R]\), still leaving the
+required length of \(F_0\). Then \[
+                 \min_{[0,R]}(T_*-T_{\lambda _1})>0.              \tag{3.15}
+\]
+
+We now choose the source, once for the whole family. Set \[
+                      f(T,r)=\frac{\varepsilon(s)}{\sqrt{r^2+T^2}},\qquad s=-\log\sqrt{r^2+T^2},
+\] with a fixed choice of length unit. It is smooth away from the tip,
+also on the axis. On each enlarged stage, its rescaled Lipschitz norm is
+bounded by a stage constant times the supremum of
+\(\varepsilon+|\varepsilon'|\) on the corresponding depth interval. The
+function \(\varepsilon\) is prescribed through its amplitudes on the
+successive blocks as described in Section 2.4, with amplitudes below all
+the bounds required for the finite comparisons, (3.11)--(3.12), and the
+cap and end estimates. A further common small factor preserves (3.15)
+for the prescribed-curvature graph by continuous dependence.
+
+We now prove (3.2). The construction of the maximal graphs \(T_\lambda\)
+applies for every axis value \(-\lambda\) with
+\(0<\lambda\le\lambda_1\), and the variation argument just given shows
+that \(T_\lambda\) decreases in \(\lambda\). Hence
+\(T_\lambda\ge T_*-\frac12\kappa_1\) for all these \(\lambda\). The
+graphs \(\varphi_\lambda\) and \(T_\lambda\) have the same axis value.
+Compare them up to a common entry radius by the finite comparison of
+Section 3.4. In the collar write \(Y_f,Y_0\) for their states. The
+reference metric is the same in both equations, so the calculation that
+gives the second line of (3.12) yields \[
+ (|Y_f-Y_0|)_\sigma\le-c_1|Y_f-Y_0|+C_j\|rf\|_\infty .
+\] The coefficient of \(dT^2\) along the lines of constant radius is
+uniformly negative and bounded away from zero in the collar, so
+\(|\varphi_\lambda-T_\lambda|\le Cr|Y_f-Y_0|\) there. Take the source
+sufficiently small on each enlarged stage and use finite-interval
+continuous dependence on the cap and up to \(R\). This gives
+\(|\varphi_\lambda-T_\lambda|\le\frac12\kappa_1\) on \([0,R]\),
+uniformly in \(\lambda\), and proves (3.2).
+
+This proves (3.1), since \(\delta _1<1/10\) and every graph has entered
+the collar before the cap. The uniform choices and the bounds on the
+source are made in the order specified in Section 2.4, with \(\kappa_1\)
+fixed before \(\lambda_1\). The actual depth intervals are determined
+when the lengths of the frozen intervals are chosen. Although (3.4)
+gives a uniform linear stability estimate, the finite comparison
+constants and permissible collar sizes may depend on the stage.
+
+Continuous dependence gives continuity in \(\lambda>0\). For the limit
+at zero, take two axis points tending to the tip. At the larger of their
+entry radii both graphs are in the small collar balls. This radius tends
+to zero. By the second inequality of (3.12) their difference at any
+fixed subsequent radius in the slowly varying region tends to zero,
+uniformly on compact radius intervals there. Finite-interval continuous
+dependence propagates the conclusion through the cap and up to \(R\).
+Thus the graphs converge in \(C^1_{\rm loc}((0,R])\), and the equation
+gives \(C^2_{\rm loc}\) convergence as well. The limiting graph
+satisfies the same prescribed mean curvature equation. This completes
+(i) and (ii).
+
+\subsection{3.7. Normal barriers at the complete
+graph}\label{normal-barriers-at-the-complete-graph}
+
+Write \(\bar h=A_*^2dr^2+r^2d\omega^2\). By (3.14),
+\(A_*=1+O_\infty(r^{-1})\) at infinity, and \(A_*(0)=1\) with the usual
+smooth even expansion at the centre. Set \[
+ b(r)=\int_r^\infty\frac{A_*(s)}{s^2}
+                    \left(\int_0^s t^2A_*(t)w(t)\,dt\right)ds .
+\] The integral converges for \(0<\beta<1\), is strictly positive, and
+defines a smooth radial function at the centre. Differentiation gives \[
+ -\bar\Delta b
+   =-\frac1{r^2A_*}\left(\frac{r^2b'}{A_*}\right)'=w,\qquad
+ b=O_\infty(r^{-\beta}).
+\] Let \(\mathcal H(u)\) denote the future mean curvature of the normal
+graph of height \(u\) over \(S_*\). Its linearisation is \[
+ D\mathcal H(0)u=\bar\Delta u-\bar V u,\qquad
+ \bar V=|\bar K|^2+\overline{\operatorname{Ric}}(\bar n,\bar n)
+       \ge0 .
+\] On compact sets the Taylor remainder at \(\pm\kappa b\) is
+\(O(\kappa^2)\). On an end annulus of radius \(L\), rescale the metric
+by \(L^{-2}\). The normal graph then has \(C^2\) height
+\(O(\kappa L^{-1-\beta})\), and the rescaled mean curvature operator has
+uniformly bounded second derivatives near zero by (3.14) and the
+Schwarzschild metric. Scaling back, the remainder is
+\(O(\kappa^2L^{-3-2\beta})\). The same estimates ensure that the normal
+graphs are defined, spacelike and contained in \(\mathcal W\) for all
+sufficiently small \(\kappa\). We obtain globally \[
+ \mathcal H(\pm\kappa b)
+      =\mp\kappa(w+\bar V b)+O(\kappa^2w).
+\] Decreasing \(\kappa\), we obtain (3.3) with \(\frac34\) in place of
+\(\frac12\) in the normal parametrisation. The area radius \(r_\pm(r)\)
+of the displaced point is a smooth increasing function of \(r\) for
+small \(\kappa\), and \(w(r_\pm(r))/w(r)=1+O(\kappa)\) uniformly, by
+compactness and the end estimates above. So the normal graphs can also
+be written as \(T=T_\pm^\kappa(r)\), and (3.3) holds with the constant
+\(\frac12\) also when \(w\) is evaluated at the area radius of the
+displaced point. \(\square\)
+
+\section{4. A barrier argument that uses only the values of the
+metric}\label{a-barrier-argument-that-uses-only-the-values-of-the-metric}
+
+From this section onwards \(x\) denotes the spatial vector \(\mathbf x\)
+of Section 2, \(r=|x|\), and \(t=t_{\rm Sch}\) in the Schwarzschild end.
+The vacuum metric \(g\) of Proposition 2.1 is close to the reference
+metric \(\bar g\) in \(C^0\) only; its first derivatives are not close
+to those of \(\bar g\). The mean curvature of a given surface with
+respect to \(g\) is therefore out of control. Surfaces that maximise
+area can nevertheless be compared with surfaces that are strict barriers
+for \(\bar g\). This section contains the two facts that we need.
+
+Let \(B_1\) be the unit ball of \(\mathbb R^3\). For a Lorentzian metric
+\(g\) on a subset of \(\mathbb R_T\times\mathbb R^3\) and a constant
+\(\Lambda\ge1\) we say that \(g\) is \emph{\(\Lambda\)-controlled} if
+its components and those of its inverse are bounded by \(\Lambda\),
+\(\partial_T\) is future timelike, and for every future causal vector
+\((\dot T,\dot x)\) we have \(|\dot x|\le\Lambda\dot T\), while every
+vector with \(|\dot x|\le\Lambda^{-1}\dot T\), \(\dot T>0\), is future
+timelike. The graph of a Lipschitz function \(u\) is called weakly
+spacelike for \(g\) if at almost every point its tangent plane contains
+no timelike vector. Then \(|Du|\le\Lambda\) almost everywhere. The area
+\(A_g(u;V)\) over a measurable set \(V\) is the integral of the induced
+volume density, which is zero where the tangent plane is null.
+
+\textbf{Lemma 4.1.} Let \(\Lambda\ge1\) and \(c_0,a_*>0\). There are
+\(a\in(0,a_*)\) and \(\eta_0>0\), depending only on \(\Lambda,c_0,a_*\),
+with the following property. Let \(\psi:B_1\to\mathbb R\) satisfy
+\(\|\psi\|_{C^2}\le\Lambda\), and let \(\bar g,g\) be smooth Lorentzian
+metrics on \(\mathcal Q=\{|x|<1,\ |T-\psi(x)|<1\}\) which are
+\(\Lambda\)-controlled, with \(\|\bar g\|_{C^2}\le\Lambda\) and
+\(\|g-\bar g\|_{C^0}\le\eta_0\). Suppose that the graph of \(\psi\) is
+spacelike for \(\bar g\), that its future unit normal \(\bar n\)
+satisfies \(-\bar g(\bar n,\partial_T)\le\Lambda\), and that its mean
+curvature satisfies \(\operatorname{div}_{\bar g}\bar n\ge c_0\). Put \[
+ \varphi(x)=\psi(x)+a(1-4|x|^2).
+\] Then the graph of \(\varphi\) is spacelike for \(g\), and there is no
+Lipschitz function \(u\) on \(B_1\) with \(|Du|\le\Lambda\) almost
+everywhere, whose graph is weakly spacelike for \(g\) wherever it lies
+in \(\mathcal Q\), such that \[
+ u\ge\psi,\qquad u(0)=\psi(0),\qquad A_g(\varphi;V)\le A_g(u;V),\qquad V=\{u<\varphi\}.
+\]
+
+\emph{Proof.} The constants \(C,c_1,c_2\) depend only on \(\Lambda\).
+For \(a\) sufficiently small the vertical translates of \(\varphi\) are
+uniformly spacelike for \(\bar g\) in the strip \(|T-\psi(x)|<4a\), and
+hence also for \(g\) if \(\eta_0\) is small. In this strip let
+\(\widehat n\) be the field of \(\bar g\)-unit future normals of these
+translates. Its divergence at \((T,x)\) depends only on \(\bar g\) and
+\(\partial\bar g\) at this point and on \(D\varphi,D^2\varphi\) at
+\(x\). If \(a\) is small in terms of \(\Lambda,c_0,a_*\), then \[
+ \operatorname{div}_{\bar g}\widehat n\ge c_0/2\qquad\text{on }\{\psi\le T\le\varphi\}.                    \tag{4.1}
+\] Suppose that \(u\) exists, and recall \(V=\{u<\varphi\}\). Since
+\(u\ge\psi\) we have \(V\subset B_{1/2}\), and over \(V\) both graphs
+lie in the strip. For a Lipschitz function \(v\) whose graph over \(V\)
+lies in the strip define the flux \[
+ \mathcal F(v)=\int_V(X^T-X^i\partial_iv)\,dx,\qquad X=\sqrt{|\det\bar g|}\;\widehat n,
+\] with \(X\) evaluated at \(T=v(x)\). The functions \(\max(u,\varphi)\)
+and \(u\) agree outside a compact subset of \(B_1\), so the divergence
+theorem, which for Lipschitz graphs is an integration by parts in \(x\),
+gives \[
+ \mathcal F(\varphi)-\mathcal F(u)=\int_V\int_{u}^{\varphi}\operatorname{div}_{\bar g}\widehat n\,\sqrt{|\det\bar g|}\,dT\,dx
+      \ \ge\ c_1c_0\int_V(\varphi-u)\,dx .                                                    \tag{4.2}
+\] Let \(\nu\) be the \(g\)-unit normal of the graph of \(u\) at a point
+where the tangent plane is spacelike. The flux density of \(\widehat n\)
+with respect to \(g\) is \(-g(\widehat n,\nu)\) times the area density,
+and
+\(-g(\widehat n,\nu)\ge(-g(\widehat n,\widehat n))^{1/2}\ge1-C\eta_0\)
+by the reversed Cauchy--Schwarz inequality. At a point where the tangent
+plane is null the area density is zero, while the flux density is
+positive, because the conormal \(dT-du\) is then null and positive on
+the timelike vector \(\widehat n\). Since \(|Du|\le\Lambda\) and the two
+volume densities differ by \(O(\eta_0)\), this gives \[
+ A_g(u;V)\le\mathcal F(u)+C\eta_0|V| .
+\] On the graph of \(\varphi\) the field \(\widehat n\) is the
+\(\bar g\)-normal, so \(A_{\bar g}(\varphi;V)=\mathcal F(\varphi)\), and
+since this graph is uniformly spacelike,
+\(A_g(\varphi;V)\ge\mathcal F(\varphi)-C\eta_0|V|\). Altogether \[
+ A_g(\varphi;V)-A_g(u;V)\ \ge\ c_1c_0\int_V(\varphi-u)\,dx-C\eta_0 .
+\] At the origin \(\varphi-u=a\), and \(\varphi-u\) is Lipschitz with a
+constant depending on \(\Lambda\). Hence the integral is at least
+\(c_2a^4\). First fix \(a\), then take \(\eta_0\) small; the right-hand
+side becomes positive, a contradiction. \(\square\)
+
+Reversing the time direction we obtain the same statement for
+\(\operatorname{div}_{\bar g}\bar n\le-c_0\), \(u\le\psi\),
+\(\varphi=\psi-a(1-4|x|^2)\) and \(V=\{u>\varphi\}\). If \(g=\bar g\),
+the lemma can be applied after rescaling to boxes of arbitrarily small
+size, so in this case it suffices that
+\(\operatorname{div}_{\bar g}\bar n>0\) at the point of contact.
+
+\textbf{Lemma 4.2.} Let \((M,g)\) be globally hyperbolic with
+\(\operatorname{Ric}(v,v)\ge0\) for timelike \(v\), and let \(S\) be a
+smooth spacelike Cauchy surface of mean curvature zero. Let
+\(S'\subset J^+(S)\) be an achronal Lipschitz hypersurface which
+coincides with \(S\) outside a compact set. Then
+\(\operatorname{area}(S'\setminus S)\le\operatorname{area}(S\setminus S')\).
+The same holds for \(S'\subset J^-(S)\).
+
+\emph{Proof.} We treat the future case. Write \(E(s,p)=\exp_p(sn_p)\).
+Every \(q\in S'\setminus S\) is joined to \(S\) by a maximising timelike
+geodesic, which starts orthogonally to \(S\) and has no focal point
+before \(q\). Let \(G\subset S\) be the set of points \(p\) whose future
+normal geodesic meets \(S'\setminus S\) at a time \(\ell(p)>0\) and
+maximises the distance from \(S\) up to that time. Since \(S'\) is
+achronal, the time \(\ell(p)\) is unique and \(G\subset S\setminus S'\).
+The map \(F(p)=E(\ell(p),p)\) maps \(G\) onto \(S'\setminus S\).
+
+The function \(\ell\) is locally Lipschitz on \(G\), also at focal
+points. Indeed, near an intersection point write \(S'\) as a Lipschitz
+graph in coordinates with a timelike vertical direction. The function
+that defines the graph increases along the normal geodesics at a rate
+bounded away from zero, because their tangents are timelike, and \(E\)
+depends smoothly on \(p\). The set \(G\) is measurable, because the
+Lorentzian distance from \(S\) is continuous.
+
+Let \(q_s=E(s,\cdot)^*g\) and let \(J_s\) be its volume Jacobian
+relative to the metric of \(S\). Before the first focal point the
+Raychaudhuri equation gives \(\partial_s\log J_s=\theta\) with
+\(\theta(0)=0\) and \(\partial_s\theta\le-\theta^2/3\). Hence
+\(J_{\ell(p)}\le1\), by continuity also if the endpoint is a focal
+point. By the Gauss lemma \[
+ F^*g=q_{\ell(p)}-d\ell\otimes d\ell
+\] at almost every point of \(G\). This form is positive semidefinite,
+so its volume Jacobian is at most \(J_{\ell(p)}\le1\). The area formula,
+applied on countably many Lipschitz pieces, gives
+\(\operatorname{area}(S'\setminus S)\le\operatorname{area}(G)\le\operatorname{area}(S\setminus S')\).
+The past case follows by reversing time. \(\square\)
+
+\section{5. A complete maximal surface in the vacuum
+region}\label{a-complete-maximal-surface-in-the-vacuum-region}
+
+Let \(S_*=\{T=T_*(r)\}\) be the reference maximal graph of Lemma 3.1 and
+\(b,w\) the functions of Lemma 3.1(iii). For small \(\kappa>0\) let
+\(T_\pm=T_\pm^\kappa(r)\) be the functions whose graphs are the normal
+graphs of heights \(\pm\kappa b\) over \(S_*\). Then \(T_-<T_*<T_+\),
+\(|T_\pm-T_*|\le C\kappa b\), and by (3.3) \[
+ \operatorname{div}_{\bar g}\bar n|_{T=T_+}\le-\tfrac12\kappa w,\qquad
+ \operatorname{div}_{\bar g}\bar n|_{T=T_-}\ge\tfrac12\kappa w,\qquad w=(1+r^2)^{-1-\beta/2}.            \tag{5.1}
+\]
+
+\textbf{Proposition 5.1.} Let \(\kappa>0\) be sufficiently small. If the
+numbers \(\eta_j\) in (P2) are sufficiently small, depending on
+\(\kappa\), then there is a smooth spacelike hypersurface
+\(S_0=\{T=T_0(x)\}\subset\mathcal W\), \(x\in\mathbb R^3\), with
+\(T_-\le T_0\le T_+\), whose mean curvature with respect to \(g\)
+vanishes. It is complete, and in the Schwarzschild end \[
+ T_0=t_\infty+O_\infty(r^{-1}),\qquad h_{ij}=\Big(1+\frac m{2\rho}\Big)^4\delta_{ij}+O_\infty(\rho^{-4}),\qquad
+ K_{ij}=O_\infty(\rho^{-3}).                                                                         \tag{5.2}
+\]
+
+Since \(g\) is a vacuum metric, \((h,K)\) satisfies the vacuum
+constraint equations with \(\operatorname{tr}_hK=0\). The choice of
+\(\kappa\) is made in Sections 5.3 and 5.4, after the reference graphs,
+\(R\) and \(\kappa_1\) have been fixed and before the tolerances of the
+vacuum approximation are chosen.
+
+\subsection{5.1. Dirichlet problems}\label{dirichlet-problems}
+
+For \(k\) large consider the set \(\mathcal A_k\) of Lipschitz functions
+\(u\) on \(\{r\le k\}\) whose graphs are weakly spacelike for \(g\),
+with \(u=T_*\) on \(r=k\) and \(T_-\le u\le T_+\). It contains \(T_*\),
+because \(S_*\) is spacelike for \(g\) if the \(\eta_j\) are small. The
+functions in \(\mathcal A_k\) are uniformly Lipschitz, \(\mathcal A_k\)
+is closed under uniform convergence, and the area \(A_g\) is upper
+semicontinuous under uniform convergence of weakly spacelike graphs
+{[}Bar88{]}: it is an infimum of flux functionals of unit timelike
+fields. Let \(u_k\in\mathcal A_k\) maximise the area.
+
+\emph{The graph of \(u_k\) does not touch the graphs of \(T_\pm\) for
+\(r<k\).} Suppose that \(u_k(x_0)=T_-(x_0)\). For \(|x_0|\le2r_S\) apply
+Lemma 4.1 on a box around \(x_0\) of size a fixed fraction of \(r+|T|\),
+or of \(r_S\). The surface \(S_*\) stays at a positive distance from the
+tip, so only finitely many blocks are met, and \(\kappa w\) has a
+positive lower bound there. The number \(a_*\) in the lemma is taken
+smaller than \(T_+-T_-\) on the box (rescaled), so that
+\(\max(u_k,\varphi)\in\mathcal A_k\) if the box is contained in
+\(\{r<k\}\). This contradicts maximality if \(\eta_j\) is small. For
+\(|x_0|\ge2r_S\) we have \(g=\bar g\) near \(x_0\), and Lemma 4.1
+applies on small boxes. For \(T_+\) use the time-reversed statement.
+
+\emph{Regularity.} Therefore \(u_k\) is, near every point with \(r<k\),
+a maximiser of area among all weakly spacelike graphs with the same
+boundary values. By Bartnik's regularity theorem for variational maximal
+surfaces {[}Bar88{]} the graph of \(u_k\) is smooth and strictly
+spacelike, with vanishing mean curvature, except on null geodesics which
+are contained in the graph and extend in both directions to its
+boundary. On the graph \(T\) takes values in a bounded interval which
+does not depend on \(k\), and \(T\) is strictly monotone along null
+geodesics with \(|dx/dT|\le M'\), a constant for the bounded range of
+\(T\) in question. So such a geodesic stays within a distance \(D\),
+independent of \(k\), of the sphere \(r=k\). Hence \(u_k\) is smooth
+with a strictly spacelike graph on \(\{r<k-D\}\), and
+\(\operatorname{div}n=0\) there.
+
+\subsection{5.2. Tilt of a maximal
+surface}\label{tilt-of-a-maximal-surface}
+
+Let \(\mathcal K\) be a region on which \(g\) has \(C^3\) bounds, let
+\(U\) be a smooth future unit timelike field with \(C^2\) bounds on
+\(\mathcal K\), and let \(W=-g(n,U)\ge1\) on a smooth maximal surface
+\(S\). Constants \(C\) in this subsection may depend on all these
+bounds.
+
+Differentiating twice and using the Codazzi equation,
+\(\operatorname{Ric}(g)=0\) and \(\operatorname{tr}K=0\), one finds
+(compare {[}Bar84, Section 2{]}) \[
+ \Delta_SW\ge W|K|^2-C(W^2|K|+W^3),\qquad |\nabla_SW|\le|K(U^\top,\cdot)|+CW^2 .
+\] For the trace-free symmetric form \(K\) in dimension three
+\(|K(X,\cdot)|^2\le\frac23|K|^2|X|^2\), and \(|U^\top|^2=W^2-1\). Hence,
+for some \(c>0\), \[
+ \Delta_S\log W\ge c|K|^2-CW^2,\qquad |\nabla_S\log W|^2\le C(|K|^2+W^2).                             \tag{5.3}
+\]
+
+\textbf{Lemma 5.2.} Let \(\theta\in C^2(\mathcal K)\) have bounded
+\(C^2\) norm and uniformly timelike differential, and let
+\(x_0\in\mathbb R^3\). There are \(d,B,\kappa_0>0\), depending only on
+the coordinate cone bounds, the \(C^0\) bounds for \(g\) and \(g^{-1}\)
+in the coordinates \((T,x)\), the \(C^1\) bound for \(\theta\) and a
+positive lower bound for \(-g^{-1}(d\theta,d\theta)\), such that the
+following holds. If \(S\cap\{|x-x_0|<d\}\) is a graph over
+\(\{|x-x_0|<d\}\) contained in \(\mathcal K\), and
+\(|\theta|\le\kappa_0\) on it, then \(W\le C\) at the point of \(S\)
+over \(x_0\).
+
+\emph{Proof.} Let \(\chi=\frac14d^2-|x-x_0|^2+B\theta\), with \(B\) so
+large (relative to \(d\)) that \(\nabla\chi\) is uniformly timelike on
+\(|x-x_0|<d\), and then \(B\kappa_0\le\frac18d^2\). So
+\(\chi\ge\frac18d^2\) over \(x_0\), and \(\{\chi>0\}\cap S\) is
+relatively compact in \(\{|x-x_0|<d\}\). Since \(\operatorname{tr}K=0\),
+\(|\Delta_S\chi|\le CW^2\). Since \(\nabla\chi\) is timelike,
+\(|g(n,\nabla\chi)|\ge cW\) and
+\(|\nabla_S\chi|^2=g(\nabla\chi,\nabla\chi)+g(n,\nabla\chi)^2\ge cW^2-C\).
+Consider the maximum over \(\{\chi>0\}\cap S\) of \(\log W+p\log\chi\)
+with a constant \(p\ge1\). There \(\nabla_S\log W=-p\nabla_S\chi/\chi\),
+and by (5.3) \[
+ \frac{p^2|\nabla_S\chi|^2}{\chi^2}\le C(|K|^2+W^2),\qquad
+ 0\ge c|K|^2-CW^2-\frac{CpW^2}\chi-\frac{p|\nabla_S\chi|^2}{\chi^2} .
+\] Inserting the lower bound for \(|K|^2\) from the first inequality in
+the second, we see that for \(p\) large, depending on \(C\), the maximum
+cannot occur at a point where \(W\) is large. So \(W\chi^p\le C\) on
+\(\{\chi>0\}\). \(\square\)
+
+The admissible height \(\kappa_0\) uses only these bounds, which involve
+no derivative of \(g\). The resulting bound for \(W\) depends also on
+the derivatives of \(g\), \(U\) and \(\theta\).
+
+\subsection{5.3. Passage to the limit}\label{passage-to-the-limit}
+
+Apply Lemma 5.2 to the graphs of \(u_k\) with \(\theta=T-T_*(r)\), on
+boxes of size comparable to \(r+|T|\) and after rescaling. On these
+graphs \(|\theta|\le C\kappa b\). We fix \(\kappa\) so small that the
+smallness condition of the lemma holds at every \(x_0\). In the
+Schwarzschild end this is possible uniformly, because after rescaling by
+\(r\) the height is \(O(\kappa r^{-1-\beta})\). This choice uses only
+bounds of order zero for the metric and its inverse, the cone bounds and
+the first-order bounds for \(\theta\), including a uniform timelike
+margin for its differential. All these bounds can be taken from the
+reference geometry with slightly weakened margins, since \(g\) is as
+close to \(\bar g\) in \(C^0\) as required. After the further
+restrictions on \(\kappa\) in Section 5.4, the numbers \(\eta_j\) are
+chosen so that they satisfy the requirements of Section 5.1 and those of
+the comparison in Section 7.
+
+It follows that for every compact set \(Q\subset\mathbb R^3\) the tilt
+of the graphs of \(u_k\) over \(Q\) is bounded uniformly in \(k\). The
+maximal surface equation is then uniformly elliptic over \(Q\), and the
+standard interior estimates bound all derivatives of \(u_k\). A
+subsequence converges smoothly on compact sets to a function \(T_0\)
+whose graph \(S_0\) is maximal and strictly spacelike, with
+\(T_-\le T_0\le T_+\).
+
+\emph{The end.} For \(r\ge r_S\) the metric is Schwarzschild and
+\(T=t\). Since \(T_*=t_\infty+O(r^{-1})\) and \(b=O(r^{-\beta})\), the
+function \(u=T_0-t_\infty\) is \(O(r^{-\beta})\). As in Section 6.1,
+scaled tilt estimates and interior estimates for (6.4) give
+\(u=O_\infty(\rho^{-\beta})\). So the right-hand side in \[
+ \Delta_{\mathbb R^3}u=\partial_i\big(O_\infty(\rho^{-1})\partial_iu\big)+\partial_i\big(O_\infty(1)|\partial u|^2\partial_iu\big)
+\] is \(O_\infty(\rho^{-3-\beta})\). Extend \(u\) to \(\mathbb R^3\) by
+a cut-off. The Newtonian potential of the resulting right-hand side is
+\(O(\rho^{-1})\) and differs from \(u\) by a harmonic function which
+tends to zero, that is, by zero. Interior estimates give
+\(u=O_\infty(\rho^{-1})\). The induced metric of the graph is
+\((1+m/2\rho)^4\delta-\alpha^2du\otimes du\), and the surfaces
+\(t=\mathrm{const}\) are totally geodesic. This gives (5.2). In
+particular \(S_0\) is complete. \(\square\)
+
+\subsection{\texorpdfstring{5.4. The region \(\mathcal W_0\) and the
+maximal
+development}{5.4. The region \textbackslash mathcal W\_0 and the maximal development}}\label{the-region-mathcal-w_0-and-the-maximal-development}
+
+Fix a small number \(\kappa_1>0\) and let \[
+ \mathcal W_0=\{(T,x):\ T_*(r)-2\kappa_1<T<3\delta_0r\}.                                              \tag{5.4}
+\] We take \(\kappa_1<\lambda_0/4\) so small that the lower boundary is
+spacelike for \(\bar g\) and \(g\) and lies in \(\mathcal W\); this
+choice depends only on \(S_*\) and is made before the family
+\(\varphi_\lambda\) is chosen, so that (3.2) can be used with this
+\(\kappa_1\). We take \(\kappa\) so small that
+\(|T_0-T_*|<\frac12\min_{r\le R}(T_*-\varphi_{\lambda_1})\) for
+\(r\le R\), with \(R\) and \(\varphi_{\lambda_1}\) from Lemma 3.1(ii),
+and that \(|T_0-T_*|<\kappa_1\) and \(T_0<2\delta_0r\) for \(x\ne0\).
+Then \(S_0\subset\mathcal W_0\subset\mathcal W\). The tip \((0,0)\) is
+not a point of \(\mathcal W_0\), and every neighbourhood of the tip in
+\(\mathcal W\cap\{T\le0\}\) contains a neighbourhood that lies in
+\(\mathcal W_0\) to the future of \(S_0\).
+
+\textbf{Lemma 5.3.} \(S_0\) is a Cauchy surface of \(\mathcal W_0\). The
+maximal globally hyperbolic development \(M\) of \((S_0,h,K)\) contains
+\(\mathcal W_0\), and \(\mathcal W_0\) is causally convex in \(M\).
+
+\emph{Proof.} Let \(\gamma\) be a past directed causal curve starting at
+a point \((T_1,x_1)\in\mathcal W_0\) above \(S_0\) and inextendible in
+\(\mathcal W_0\). Suppose that it does not meet \(S_0\). Then \(T\)
+decreases along \(\gamma\) and stays above \(T_0\). The upper boundary
+\(T=3\delta_0r\) is spacelike, so a past directed curve does not reach
+it from below. In the region \(0\le T\le3\delta_0r\) the speed is at
+most \(M_0\) (the constant \(M\) of (P1)), and \(20M_0\delta_0<1\); so
+while \(T\ge0\) the radius stays in \([\frac12r_1,2r_1]\),
+\(r_1=|x_1|\). In particular \(\gamma\) does not approach the tip while
+\(T>0\). If \(T\) becomes non-positive, or is so from the beginning,
+then it decreases further, and \(\gamma\) stays away from the tip
+because \(T\to0\) is impossible. In the remaining region,
+\(T_0\le T\le T_1\), the speed is bounded on bounded sets and by
+\(1+o(1)\) in the end, so \(\gamma\) stays in a compact subset of
+\(\mathcal W\). Since \(T\) is a time function, \(\gamma\) has an
+endpoint in this compact set. It is not on the boundary of
+\(\mathcal W_0\) and not on \(S_0\), contradicting inextendibility. For
+points below \(S_0\) and future directed curves the argument is the
+same; near the axis \(S_0\) lies below \(T=-\kappa_1\), so such a curve
+meets \(S_0\) before it can come close to the tip. Since \(T-T_0\) is
+strictly increasing along future causal curves when it vanishes,
+\(\gamma\) meets \(S_0\) at most once. So \(S_0\) is a Cauchy surface of
+\(\mathcal W_0\).
+
+By uniqueness of the maximal development, \(\mathcal W_0\subset M\). Let
+\(\gamma\) be an inextendible causal curve in \(M\). Every connected
+component of \(\gamma\cap\mathcal W_0\) is inextendible in
+\(\mathcal W_0\) and therefore meets \(S_0\). Since \(\gamma\) meets
+\(S_0\) only once, there is at most one component. This is causal
+convexity. \(\square\)
+
+Consequently, for \(p,q\in\mathcal W_0\) the causal diamond
+\(J^+(p)\cap J^-(q)\), its volume and the Lorentzian distance \(d(p,q)\)
+are the same in \(\mathcal W_0\) and in \(M\).
+
+\section{6. The time at infinity controls a fixed
+sphere}\label{the-time-at-infinity-controls-a-fixed-sphere}
+
+In this section \(S_0\) is the maximal surface of Proposition 5.1 and
+\(M\) is its smooth maximal globally hyperbolic development. We write
+the Schwarzschild metric of mass \(m\) as \[
+ g=-\alpha^2dt^2+\alpha^{-2}dr^2+r^2d\omega^2,\quad \alpha^2=1-\frac{2m}r,\quad
+ r_*=r+2m\log\Big(\frac r{2m}-1\Big),\quad U=\alpha^{-1}\partial_t .
+\] For \(r\ge r_S\) the surface \(S_0\) is the graph \(t=u_0(r,\omega)\)
+with \(u_0=t_\infty+O_\infty(r^{-1})\). Fix \(r_b\ge r_S\) such that
+\(|u_0-t_\infty|\le1\) for \(r\ge r_b\); since \(T_-\le T_0\le T_+\),
+this number can be chosen in terms of the reference metric only. A
+causal curve satisfies \(|dr_*/dt|\le1\). A causal curve that starts in
+\[
+ \mathcal E=\{\,r>r_b,\ |t-t_\infty|<r_*(r)-r_*(r_b)-1\,\}                                 \tag{6.1}
+\] and runs towards \(S_0\) therefore meets \(S_0\) before it reaches
+\(r=r_b\). So the Schwarzschild region \(\mathcal E\) is contained in
+the domain of dependence of \(S_0\cap\{r>r_b\}\), and
+\(\mathcal E\subset M\).
+
+For \(R>r_b\) let \(K_R=\{r=R,\ |t|\le R/5\}\).
+
+\textbf{Proposition 6.1.} For every sufficiently large \(R\) there is
+\(T_R<\infty\) such that the following holds for every maximal evolution
+of the data of \(S_0\), of length \(\tau_1\). Every leaf \(S_\tau\) is a
+Cauchy surface of \(M\), and if \(T_R\le\tau<\tau_1\), then
+\(K_R\subset I^-(S_\tau)\).
+
+The evolution need not cover \(M\). The proof uses the positive mass
+theorem for one conformal metric on each leaf, and a trace estimate
+along radial lines.
+
+\subsection{6.1. The leaves near
+infinity}\label{the-leaves-near-infinity}
+
+Let \(\mathcal D=\bigcup_{\tau<\tau_1}S_\tau\) be a maximal evolution,
+embedded in \(M\) by uniqueness of the maximal development. On each leaf
+the lapse satisfies \[
+ \Delta N=|K|^2N,\qquad N>0,\qquad N\to1,                                                 \tag{6.2}
+\] so \(N\le1\) by the maximum principle. Consequently a future causal
+curve in \(\mathcal D\) from \(S_0\) to \(S_\tau\) has length at most
+\(\tau\).
+
+\emph{Every leaf is a Cauchy surface of \(M\).} Let \(\gamma\) be an
+inextendible causal curve in \(M\). It meets \(S_0\) exactly once. The
+component of \(\gamma\cap\mathcal D\) which starts at this point is
+future inextendible in \(\mathcal D\), so it meets the Cauchy surface
+\(S_\tau\) of \(\mathcal D\) exactly once. Any other component would be
+inextendible in \(\mathcal D\) as well and would meet \(S_0\) a second
+time. Hence \(\gamma\) meets \(S_\tau\) exactly once.
+
+\emph{The end of a leaf.} Fix \(\tau\). If \(r\) is large, depending on
+\(\tau\), the vertical segment
+\(\{(t,r,\omega):u_0\le t\le u_0+2\tau+1\}\) lies in \(\mathcal E\) and
+has length greater than \(\tau\). If its part in \(\mathcal D\) starting
+on \(S_0\) did not meet \(S_\tau\), it would either be inextendible in
+\(\mathcal D\) and miss a Cauchy surface of \(\mathcal D\), or be the
+whole segment and have length at most \(\tau\); both are impossible. So
+for \(r\ge r(\tau)\) the leaf contains a graph \[
+ t=u_\tau(r,\omega),\qquad u_0\le u_\tau\le u_0+2\tau+1 .                                     \tag{6.3}
+\] This piece is closed in \(S_\tau\), non-compact and bounded by a
+sphere. Since \(S_\tau\simeq\mathbb R^3\) has one end, its complement in
+\(S_\tau\) is relatively compact.
+
+\emph{Asymptotics on one leaf.} The constants in this paragraph depend
+on \(\tau\). On an annulus \(r\asymp L\) rescale \(r\) and
+\(t-t_\infty\) by \(L\). The rescaled metric tends to the Minkowski
+metric with all derivatives, and the rescaled height of \(S_\tau\) is
+\(O_\tau(L^{-1})\). Lemma 5.2, applied in the rescaled coordinates,
+bounds \(W=-g(n,U)\), and the maximal surface equation becomes uniformly
+elliptic. In isotropic coordinates \(\rho\), with \(\phi=1+m/(2\rho)\),
+it reads \[
+ \partial_i\!\left(\frac{\alpha^2\phi^2\,\partial_iu}{(1-\alpha^2\phi^{-4}|\partial u|^2)^{1/2}}\right)=0 .        \tag{6.4}
+\] Constants are solutions, so interior estimates give
+\(\partial^ju_\tau=O(\rho^{-j})\) for \(j\ge1\). Then (6.4) becomes
+\(\Delta_{\mathbb R^3}u_\tau=O(\rho^{-3})\), and subtracting the
+Newtonian potential of a cut-off of the right-hand side we find
+\(u_\tau=c_\tau+O(\rho^{-1}\log\rho)\), with the corresponding bounds
+for the first two derivatives. In particular \[
+ h=\phi^4\delta+O_2(\rho^{-3}),\qquad K=O_1(\rho^{-5/2}),\qquad W\to1,                       \tag{6.5}
+\] and the ADM mass of \(S_\tau\) is \(m\). By (6.2) and (6.5),
+\(\Delta(1-N)=-|K|^2N=O(\rho^{-5})\). Comparison with multiples of
+\(\rho^{-q}\), \(0<q<1\), and the representation by the Newtonian
+potential give \[
+ N=1-\frac{\Phi}{4\pi\rho}+o_1(\rho^{-1}),\qquad
+ \Phi=\int_{S_\tau}|K|^2N\,d\mu=\int_{S_\tau}(|\nabla N|^2+N^2|K|^2)\,d\mu .                  \tag{6.6}
+\] For the second expression integrate
+\(\operatorname{div}(N\nabla N)=|\nabla N|^2+N^2|K|^2\) and use
+\(N\to1\).
+
+\textbf{Lemma 6.2.} On every leaf, \(\Phi\le16\pi m\).
+
+\emph{Proof.} Let \(G=(7+N)/8\) and \(\widetilde h=G^4h\). The
+constraint equations give \(R_h=|K|^2\). Hence \[
+ R_{\widetilde h}=G^{-5}(R_hG-8\Delta G)=G^{-5}|K|^2(G-N)\ge0,
+\] since \(G-N=\tfrac78(1-N)\ge0\). The metric \(\widetilde h\) is
+complete and, by (6.5)--(6.6), asymptotically flat with integrable
+scalar curvature. From \(G=1-\Phi/(32\pi\rho)+o_1(\rho^{-1})\) its mass
+is \(m-\Phi/(16\pi)\). This is non-negative by the positive mass theorem
+{[}SY79, Wit81{]}. \(\square\)
+
+The bound of Lemma 6.2 does not depend on \(\tau\). This is the only
+global estimate for the evolution that we need.
+
+\subsection{6.2. Traces along radial
+lines}\label{traces-along-radial-lines}
+
+Let \(R\) be large and \(p\in K_R\). Let \(\Omega_p\subset S^2\) be the
+set of directions at angular distance less than \(1/40\) from the
+direction of \(p\); its area \(|\Omega|\) does not depend on \(p\) and
+\(R\). Set \[
+ u_{\max}(r)=r_*(r)-r_*(R)+\tfrac25R .
+\] From \(p\) one can first turn to any direction in \(\Omega_p\) at
+radius near \(R\), using a time less than \(R/10\), and then move
+outwards at a speed slightly less than that of light. Hence \[
+ q(r,\omega)=(u_{\max}(r),r,\omega)\in I^+(p),\qquad r\ge2R,\ \omega\in\Omega_p .                    \tag{6.7}
+\] For \(R\) large, all these points and the vertical segments from
+\(S_0\) to them lie in \(\mathcal E\).
+
+Assume that \(p\notin I^-(S_\tau)\) for some \(\tau<\tau_1\). Since
+\(S_\tau\) is a Cauchy surface of \(M\), no point \(q(r,\omega)\) lies
+in \(J^-(S_\tau)\), so \(q(r,\omega)\in I^+(S_\tau)\). For
+\(\tau'\le\tau\) the vertical segment from \(S_0\) to \(q(r,\omega)\)
+then meets \(S_{\tau'}\) in exactly one point. So, for all
+\(0\le\tau'\le\tau\), the leaf \(S_{\tau'}\) contains the graph of a
+smooth function \(u_{\tau'}\) over \(\{r\ge2R,\ \omega\in\Omega_p\}\),
+and \[
+ u_0\le u_{\tau'}\le u_{\max}.                                                                  \tag{6.8}
+\]
+
+Fix \(\tau'\) and write \(u=u_{\tau'}\), \(W=-g(n,U)\ge1\), \(J=N/W\).
+The vector \(X=\partial_r+(\partial_ru)\partial_t\) is tangent to the
+leaf. It is spacelike, so \(|\partial_ru|<\alpha^{-2}\) and
+\(|X|\le\alpha^{-1}\). Since \(\nabla_XU=-g(X,U)\nabla\log\alpha\), its
+norm is \(O(r^{-2})\). With \(|U^\top|^2=W^2-1\) we get \[
+ |\partial_rW|\le|K||X||U^\top|+|g(n,\nabla_XU)|\le CW(|K|+r^{-2}),\qquad
+ |\partial_rJ|\le CW^{-1}(|\nabla N|+N|K|+r^{-2}).                                               \tag{6.9}
+\] The flux of \(\partial_t\) through the leaf gives the volume element
+exactly: \[
+ r^2\,dr\,d\omega=-g(n,\partial_t)\,d\mu=\alpha W\,d\mu .                                        \tag{6.10}
+\] By (6.9), (6.10), Lemma 6.2 and \(W\ge1\), for \(L\ge2R\), \[
+ \int_{\Omega_p}\!\int_L^\infty r^2|\partial_rJ|^2\,dr\,d\omega
+   \le C\!\int_{S_{\tau'}}(|\nabla N|^2+N^2|K|^2)\,d\mu+C\!\int_{\Omega_p}\!\int_L^\infty\!r^{-2}dr\,d\omega
+   \le C(m+L^{-1}) .
+\] The constant depends neither on \(\tau'\) nor on the size of \(W\).
+By (6.5), \(J\to1\) as \(r\to\infty\). The Cauchy--Schwarz inequality in
+\(r\) gives \[
+ \int_{\Omega_p}|J(L,\omega)-1|^2\,d\omega\le C(m+L^{-1})L^{-1} .
+\] Choose \(L\ge2R\), depending only on \(R\) and \(m\), so large that
+\(\int_{\Omega_p}J(L,\omega)\,d\omega\ge\frac12|\Omega|\). This holds
+for all \(\tau'\le\tau\). The normal speed of the graphs is the lapse,
+so \[
+ N=-g(n,\partial_{\tau'}u_{\tau'}\,\partial_t)=\alpha W\,\partial_{\tau'}u_{\tau'},\qquad
+ \partial_{\tau'}u_{\tau'}\ge J .
+\] Integrating over \(\Omega_p\) and over \(0\le\tau'\le\tau\), and
+using (6.8), we obtain \[
+ \tfrac12|\Omega|\,\tau\le\int_{\Omega_p}(u_\tau-u_0)(L,\omega)\,d\omega
+        \le|\Omega|\,(u_{\max}(L)-t_\infty+1) .
+\] So \(\tau\le2(u_{\max}(L)-t_\infty+1)=:T_R'\). If \(\tau>T_R'\), then
+\(p\in I^-(S_\tau)\), for every \(p\in K_R\). Take \(T_R=T_R'+1\). This
+proves Proposition 6.1. \(\square\)
+
+\section{7. Sweeping towards the tip}\label{sweeping-towards-the-tip}
+
+We now prove Theorem 1.2. The data are \((h,K)\) on \(S_0\) from
+Proposition 5.1. Fix \(R\) so large that Proposition 6.1 applies, and
+let \(\varphi_\lambda\), \(0<\lambda\le\lambda_1\), be the reference
+graphs of Lemma 3.1(ii) over \(\{r\le R\}\). Write \[
+ P_\lambda=\{(T,x):T=\varphi_\lambda(|x|),\ |x|\le R\} .
+\] By Lemma 3.1 these are compact spacelike balls. They lie in
+\(\mathcal W_0\subset M\). Indeed, by Section 3.4 each graph stays on
+the front side \(T<0\) until its state enters the small collar ball
+\(|Y|\le d_j/2\), and from there on \(|T|\le\delta_1r\) by Sections
+3.4--3.5. This gives the upper bound in (5.4), and (3.2) gives the lower
+bound. They depend continuously on \(\lambda\), their boundaries lie in
+\(K_R\), \(P_{\lambda_1}\) lies below \(S_0\) by the choice of
+\(\kappa\) in Section 5.4, and \(P_\lambda\) meets the axis at
+\(T=-\lambda\). With respect to \(\bar g\) their mean curvature is
+positive, with a lower bound that after rescaling by \(\sqrt{r^2+T^2}\)
+depends only on the block in which the point lies.
+
+\textbf{Proposition 7.1.} Let \(S\subset M\) be a smooth spacelike
+Cauchy surface of \(M\) with vanishing mean curvature and with
+\(S_0\subset I^-(S)\). Then \(K_R\not\subset I^-(S)\).
+
+\emph{Proof.} Suppose that \(K_R\subset I^-(S)\). Let \(\mathcal L\) be
+the set of all \(\lambda\in(0,\lambda_1]\) with
+\(P_\lambda\subset I^-(S)\). We have \(\lambda_1\in\mathcal L\), because
+\(P_{\lambda_1}\subset J^-(S_0)\). The set \(\mathcal L\) is open in
+\((0,\lambda_1]\), because \(I^-(S)\) is open and the \(P_\lambda\) are
+compact and depend continuously on \(\lambda\).
+
+\emph{\(\mathcal L\) is closed in \((0,\lambda_1]\).} Let
+\(\lambda\in(0,\lambda_1]\) be a limit of elements of \(\mathcal L\).
+Then \(P_\lambda\subset J^-(S)=I^-(S)\cup S\). Suppose that
+\(P_\lambda\) contains a point \(p\in S\). Since
+\(\partial P_\lambda\subset K_R\subset I^-(S)\), \(p\) is an interior
+point of \(P_\lambda\). If \(|x_p|>r_S\), the metrics \(g\) and
+\(\bar g\) agree near \(p\), and the box used below can be taken as
+small as we like; in particular it need not meet the lateral boundary
+\(r=R\). Otherwise its size is determined by the reference, as follows.
+Consider a coordinate box
+\(\{|x-x_p|<c,\ |T-\varphi_\lambda(x)|<c'\}\subset\mathcal W_0\) around
+\(p\) whose size is a fixed small fraction of \(r+|T|\) at \(p\), the
+fraction depending on the block. In it points \((T,x)\) with
+\(\pm(T-T_p)>\Lambda|x-x_p|\) lie in \(I^\pm(p)\subset I^\pm(S)\). The
+surface \(S\) is a Cauchy surface, so the vertical segment over each
+\(x\) crosses \(S\), and it does so exactly once. So for \(c\) small
+compared with \(c'\) the part of \(S\) over \(|x-x_p|<c\) in the box is
+the graph of a function \(u\) with Lipschitz constant \(\Lambda\). If
+\(u(x)<\varphi_\lambda(x)\) for some \(x\), then the point
+\((u(x),x)\in S\) would lie in the chronological past of a point of
+\(P_\lambda\subset J^-(S)\), which contradicts the achronality of \(S\).
+So \(u\ge\varphi_\lambda\), with equality at \(p\).
+
+Apply Lemma 4.1 on this box with \(\psi=\varphi_\lambda\). Let
+\(\varphi\) be the comparison function of the lemma and let \(S'\) be
+the hypersurface obtained from \(S\) when \(u\) is replaced by
+\(\max(u,\varphi)\). It is contained in \(J^+(S)\) and coincides with
+\(S\) outside a compact set. It is achronal: consider the open region
+between the old and the new graph, whose closure is a compact subset of
+the box. A future timelike curve starting on \(S'\) immediately enters
+the future side of the new graph and stays in \(I^+(S)\). It cannot
+enter the region between the graphs through the old graph, because \(S\)
+is achronal, nor through the new graph, which it can cross only upwards.
+So it does not meet \(S'\) again. Since \(M\) is a vacuum spacetime,
+Lemma 4.2 gives \[
+ A_g(\varphi;V)\le A_g(u;V),\qquad V=\{u<\varphi\}.
+\] This contradicts Lemma 4.1, because the number \(\eta_j\) in (P2) for
+the block of \(p\) was chosen small in terms of the constants of the
+reference and of the source strength in this block. Hence
+\(P_\lambda\cap S=\varnothing\) and \(\lambda\in\mathcal L\).
+
+So \(\mathcal L=(0,\lambda_1]\), and all axis points
+\(a_\lambda=(-\lambda,0)\) with \(0<\lambda\le\lambda_1\) lie in
+\(I^-(S)\). The region \(\mathcal W_0\) is also causally convex in
+\(\mathcal W\), since each of its two spacelike boundary graphs can be
+crossed by a future causal curve only upwards. So the causal diamonds in
+(P5) with endpoints in \(\mathcal W_0\) are the same in \(\mathcal W\)
+and in \(\mathcal W_0\). Consider the chain of (P5), without its first
+finitely many members, so that it is contained in the part of
+\(\mathcal W_0\) to the future of \(S_0\). For every \(i\) the point
+\(q_i\) lies in \(I^-(a_\lambda)\) if \(\lambda\) is small. Therefore \[
+ p_1\ll q_1\ll p_2\ll q_2\ll\cdots\qquad\text{in}\quad J^+(p_1)\cap J^-(S).
+\] Since \(S\) is a Cauchy surface of the globally hyperbolic spacetime
+\(M\), the set on the right is compact. A subsequence of the \(q_i\)
+converges to a point \(z\in M\). The relation \(\le\) is closed, so
+\(q_i\le z\) for every \(i\); thus \(z\) is a common future event of the
+chain. By {[}Z, Section G.2{]}, see (P5), this implies \[
+ \sum_i\sqrt{|b(p_i,q_i)|}<\infty ,
+\] where
+\(b(p,q)=24\operatorname{vol}(J^+(p)\cap J^-(q))/(\pi d(p,q)^4)-1\) is
+computed in \(M\). By Lemma 5.3 the values of \(b(p_i,q_i)\) in \(M\)
+and in \(\mathcal W_0\) are the same, and by (P5) the sum is infinite.
+This contradiction proves the proposition. \(\square\)
+
+\emph{Proof of Theorem 1.2.} The data \((h,K)\) on
+\(S_0\simeq\mathbb R^3\) are smooth, complete, maximal and satisfy the
+vacuum constraint equations. They have the asymptotic form (5.2). Let
+\(\mathcal D\) be a maximal evolution of these data of length
+\(\tau_1\), and suppose that \(\tau_1>T_R\). Take \(\tau\) with
+\(T_R\le\tau<\tau_1\), \(\tau>0\). By Proposition 6.1 the leaf
+\(S_\tau\) is a Cauchy surface of \(M\) and \(K_R\subset I^-(S_\tau)\).
+The flow lines of \(\nabla\tau\) show that \(S_0\subset I^-(S_\tau)\).
+This contradicts Proposition 7.1. So \(\tau_1\le\tau_*:=T_R\).
+\(\square\)
+
+\section*{References}\label{references}
+\addcontentsline{toc}{section}{References}
+
+\begin{itemize}
+\tightlist
+\item
+  {[}Bar84{]} R. Bartnik, \emph{Existence of maximal surfaces in
+  asymptotically flat spacetimes}, Comm. Math. Phys. 94 (1984),
+  155--175, doi:10.1007/BF01209300.
+\item
+  {[}Bar88{]} R. Bartnik, \emph{Regularity of variational maximal
+  surfaces}, Acta Math. 161 (1988), 145--181, doi:10.1007/BF02392297.
+\item
+  {[}Bar89{]} R. Bartnik, \emph{Some open problems in mathematical
+  relativity}, Proc. Centre Math. Anal. Austral. Nat. Univ. 19 (1989),
+  244--268.
+\item
+  {[}BOM98{]} R. Beig, N. Ó Murchadha, \emph{Late time behaviour of the
+  maximal slicing of the Schwarzschild black hole}, Phys. Rev.~D 57
+  (1998), 4728--4737, arXiv:gr-qc/9706046.
+\item
+  {[}Col17{]} A. A. Coley, \emph{Open problems in mathematical physics},
+  Phys. Scr. 92 (2017), 093003, arXiv:1710.02105.
+\item
+  {[}ES79{]} D. M. Eardley, L. Smarr, \emph{Time functions in numerical
+  relativity: marginally bound dust collapse}, Phys. Rev.~D 19 (1979),
+  2239--2259, doi:10.1103/PhysRevD.19.2239.
+\item
+  {[}Lan21{]} K. Landsman, \emph{Singularities, black holes, and cosmic
+  censorship: a tribute to Roger Penrose}, Found. Phys. 51 (2021), 42,
+  arXiv:2101.02687.
+\item
+  {[}ME81{]} V. Moncrief, D. M. Eardley, \emph{The global existence
+  problem and cosmic censorship in general relativity}, Gen.~Relativity
+  Gravitation 13 (1981), 887--892, doi:10.1007/BF00764275.
+\item
+  {[}SY79{]} R. Schoen, S.-T. Yau, \emph{On the proof of the positive
+  mass conjecture in general relativity}, Comm. Math. Phys. 65 (1979),
+  45--76, doi:10.1007/BF01940959.
+\item
+  {[}Wit81{]} E. Witten, \emph{A new proof of the positive energy
+  theorem}, Comm. Math. Phys. 80 (1981), 381--402,
+  doi:10.1007/BF01208277.
+\item
+  {[}Z{]} S. Zhang, \emph{Naked singularities from smooth asymptotically
+  flat vacuum initial data}, preprint, version 1.0, Zenodo, 2026,
+  doi:10.5281/zenodo.25821021.
+\end{itemize}
+
+\end{document}
