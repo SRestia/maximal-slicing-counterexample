@@ -18,9 +18,9 @@ The construction of the vacuum region in Proposition 2.1 builds on *Naked singul
 ## Where to look first
 
 1. Proposition 2.1: the outer cap and the two-sided collar are assembled from several places of the companion paper, and the collar has to have a relative width that does not depend on the frequencies or on the depth.
-2. Lemma 3.1, the family $P_\lambda$: strictly positive mean curvature at every position and for every $\lambda$, with constants that are fixed before the $C^0$ accuracy of the vacuum metric.
+2. Lemma 3.1, the family $`P_\lambda`$: strictly positive mean curvature at every position and for every $`\lambda`$, with constants that are fixed before the $`C^0`$ accuracy of the vacuum metric.
 3. Lemma 4.1: the area comparison uses only the values of the metrics; the lower surface may have null tangent planes.
-4. Section 6.2: the trace estimate must not lose the factor $W^{-1}$, because no bound for the tilt $W$ uniform over the late leaves is assumed.
+4. Section 6.2: the trace estimate must not lose the factor $`W^{-1}`$, because no bound for the tilt $`W`$ uniform over the late leaves is assumed.
 
 ## Limits of the checks
 

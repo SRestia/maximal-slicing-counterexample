@@ -137,10 +137,10 @@ globally hyperbolic development.
 
 \textbf{Theorem 1.2.} There exist \(C^\infty\), complete, one-ended
 vacuum data \((h,K)\) on \(\mathbb R^3\) with
-\(\operatorname{tr}_hK=0\), and a number \(\tau_*<\infty\), such that
-every maximal evolution of \((h,K)\) has length at most \(\tau_*\).
-Outside a compact set the data are induced on a hypersurface of a
-Schwarzschild spacetime of mass \(m>0\), and \[
+\(\operatorname{tr}_hK=0\), and a number \(\tau_{\ast}<\infty\), such
+that every maximal evolution of \((h,K)\) has length at most
+\(\tau_{\ast}\). Outside a compact set the data are induced on a
+hypersurface of a Schwarzschild spacetime of mass \(m>0\), and \[
  h_{ij}=\Big(1+\frac m{2\rho}\Big)^4\delta_{ij}+O_\infty(\rho^{-4}),\qquad K_{ij}=O_\infty(\rho^{-3}).      \tag{1.1}
 \]
 
@@ -178,17 +178,17 @@ ever. We have to exclude this.
 \tightlist
 \item
   \emph{Initial surface} (Sections 3--5). In the reference metric we
-  find a complete maximal hypersurface \(S_*\) which starts on the axis,
-  crosses the past light cone of the tip, passes close to the punctured
-  initial surface \(\Sigma\) of {[}Z{]}, which is approximately
-  time-symmetric, and ends in the Schwarzschild region. Since \(g\) is
-  only \(C^0\) close to \(\bar g\), mean curvatures cannot be compared.
-  We therefore maximise area between two barriers. That a strict barrier
-  for \(\bar g\) cannot be touched by an area maximiser for \(g\)
-  follows from a flux argument which uses the values of the metrics only
-  (Section 4). This gives a smooth maximal surface \(S_0\) in the vacuum
-  region with the tip in its future. The theorem is about the data on
-  \(S_0\).
+  find a complete maximal hypersurface \(S_{\ast}\) which starts on the
+  axis, crosses the past light cone of the tip, passes close to the
+  punctured initial surface \(\Sigma\) of {[}Z{]}, which is
+  approximately time-symmetric, and ends in the Schwarzschild region.
+  Since \(g\) is only \(C^0\) close to \(\bar g\), mean curvatures
+  cannot be compared. We therefore maximise area between two barriers.
+  That a strict barrier for \(\bar g\) cannot be touched by an area
+  maximiser for \(g\) follows from a flux argument which uses the values
+  of the metrics only (Section 4). This gives a smooth maximal surface
+  \(S_0\) in the vacuum region with the tip in its future. The theorem
+  is about the data on \(S_0\).
 \item
   \emph{The time at infinity} (Section 6). Suppose that a maximal
   evolution contains a leaf \(S_\tau\) with \(\tau\) large. On each
@@ -246,12 +246,12 @@ sections or theorems of {[}Z{]}, and {[}Z, (G.4){]} to its equations.
 \textbf{Order of choices.} We first choose the reference profiles, the
 accuracy and drift bounds, the outer cap and a sufficiently long
 terminal portion of the last frozen block \(F_0\). Then we choose the
-uniform parameters for \(\lambda_0\) and the construction of \(S_*\),
-followed by \(R\), \(\kappa_1\), \(\lambda_1\) and the amplitudes of the
-source of the family \(P_\lambda\), then \(\kappa\), the tolerances
-\(\eta_j\), and finally the frequency thresholds and the lengths of the
-frozen blocks of {[}Z{]}. The amplitudes are prescribed block by block,
-independently of these lengths; see Section 2.4.
+uniform parameters for \(\lambda_0\) and the construction of
+\(S_{\ast}\), followed by \(R\), \(\kappa_1\), \(\lambda_1\) and the
+amplitudes of the source of the family \(P_\lambda\), then \(\kappa\),
+the tolerances \(\eta_j\), and finally the frequency thresholds and the
+lengths of the frozen blocks of {[}Z{]}. The amplitudes are prescribed
+block by block, independently of these lengths; see Section 2.4.
 
 \section{2. The vacuum region}\label{the-vacuum-region}
 
@@ -274,7 +274,7 @@ smooth vacuum metric \(g\) and a smooth spherically symmetric
 Einstein--massless Vlasov reference metric \(\bar g\) on \[
  \mathcal W=
  \{T<0,\ 0<V<V_1\}
- \ \cup\
+ \ \cup\ 
  \{\mathbf x\ne0,\ |T|<4\delta_0r\}.
 \] The first set is taken in the front reference chart, and includes the
 regular axis. The coordinates on \(\mathcal W\) are \((T,\mathbf x)\).
@@ -612,7 +612,7 @@ in the nondecreasing \(B_j\) of Step 4.
 In making the choices of Section 3 we use bounds that are uniform over
 the admissible lengths of the frozen intervals and over the truncations.
 Reserve a fixed terminal portion of \(F_0\), sufficiently long for the
-construction of \(S_*\), and fix its shallow endpoint in the clock
+construction of \(S_{\ast}\), and fix its shallow endpoint in the clock
 coordinate. On this portion and on the outer extension the reference
 bounds, the spacelike margins and the finite comparison estimates are
 uniform, so \(\lambda_0,R,\kappa_1\) and \(\lambda_1-\lambda_0>0\) can
@@ -686,11 +686,11 @@ and completes the proof. \(\square\)
 \section{3. Reference graphs}\label{reference-graphs}
 
 This section concerns the reference metric only. We construct a complete
-maximal graph \(S_*\), a one-parameter family of graphs \(P_\lambda\)
-with small positive mean curvature whose points on the axis run into the
-tip, and a positive function on \(S_*\) that serves for barriers. All
-graphs are spherically symmetric, so everything reduces to ordinary
-differential equations.
+maximal graph \(S_{\ast}\), a one-parameter family of graphs
+\(P_\lambda\) with small positive mean curvature whose points on the
+axis run into the tip, and a positive function on \(S_{\ast}\) that
+serves for barriers. All graphs are spherically symmetric, so everything
+reduces to ordinary differential equations.
 
 \textbf{Lemma 3.1.} \emph{The reference solution in Proposition 2.1 can
 be chosen to have the following properties. Fix
@@ -698,16 +698,16 @@ be chosen to have the following properties. Fix
 
 \emph{(i) There is a complete spherically symmetric spacelike maximal
 hypersurface} \[
- S_*=\{T=T_*(r)\}\subset\mathcal W
-\] \emph{for \(\bar g\), with \(T_*(0)=-\lambda _0\), where the axis
-point belongs to \(F_0\). It crosses the front similarity cone
+ S_{\ast}=\{T=T_{\ast}(r)\}\subset\mathcal W
+\] \emph{for \(\bar g\), with \(T_{\ast}(0)=-\lambda _0\), where the
+axis point belongs to \(F_0\). It crosses the front similarity cone
 transversally and satisfies} \[
- |T_*(r)|\le\delta _1r\quad(r\ge r_1),\qquad
- T_*(r)=t_\infty+O_\infty(r^{-1})
+ |T_{\ast}(r)|\le\delta _1r\quad(r\ge r_1),\qquad
+ T_{\ast}(r)=t_\infty+O_\infty(r^{-1})
 \] \emph{at the Schwarzschild end.}
 
 \emph{The graph lies in \(T<0\) before it enters the collar and
-satisfies \(T_*(r)\le\delta_1r\) for every \(r\ge0\).}
+satisfies \(T_{\ast}(r)\le\delta_1r\) for every \(r\ge0\).}
 
 \emph{(ii) For every sufficiently large fixed \(R\) in the Schwarzschild
 end there are \(\lambda _1>\lambda _0\), a smooth positive function
@@ -722,31 +722,32 @@ and a continuous family of spherically symmetric spacelike graphs} \[
        =\frac{\varepsilon(s)}{\sqrt{r^2+T^2}}>0,\\
  |\varphi_\lambda(r)|\le\delta _1r\quad(r\ge C_j\lambda),
  \qquad |\varphi_\lambda(R)|\le R/10,\qquad
- \varphi_{\lambda _1}<T_*\quad(0\le r\le R).
+ \varphi_{\lambda _1}<T_{\ast}\quad(0\le r\le R).
  \end{gathered}                                                     \tag{3.1}
 \] \emph{All these graphs lie in \(\mathcal W\). Before they enter the
 collar they have \(T<0\), and in particular
 \(\varphi_\lambda(r)\le\delta_1r\) for all \(0\le r\le R\). Here \(j\)
 is the block containing the axis point. For any prescribed
 \(\kappa_1>0\) the choice can be made so that in addition} \[
- \varphi_\lambda\ge T_*-\kappa_1\qquad(0\le r\le R,\ 0<\lambda\le\lambda_1).                          \tag{3.2}
+ \varphi_\lambda\ge T_{\ast}-\kappa_1\qquad(0\le r\le R,\ 0<\lambda\le\lambda_1).                          \tag{3.2}
 \] \emph{The family extends continuously to \(\lambda=0\) on compact
 subsets of \(0<r\le R\). The spacelike margins are uniform on each fixed
 block of the position in the rescaled coordinates.}
 
 \emph{(iii) Write \(\bar h,\bar K\) for the induced metric and second
-fundamental form of \(S_*\). For \(0<\beta<1\) there is a smooth
-positive function \(b\) on \(S_*\) satisfying} \[
+fundamental form of \(S_{\ast}\). For \(0<\beta<1\) there is a smooth
+positive function \(b\) on \(S_{\ast}\) satisfying} \[
  -\bar\Delta b=w,\qquad w=(1+r^2)^{-1-\beta/2}.
 \] \emph{For all sufficiently small \(\kappa>0\) the normal graphs
-\(S_*^\pm\) of heights \(\pm\kappa b\) are spacelike and satisfy} \[
- \left.\overline{\operatorname{div}}\bar n\right|_{S_*^+}
+\(S_{\ast}^\pm\) of heights \(\pm\kappa b\) are spacelike and satisfy}
+\[
+ \left.\overline{\operatorname{div}}\bar n\right|_{S_{\ast}^+}
        \le-\tfrac12\kappa w,\qquad
- \left.\overline{\operatorname{div}}\bar n\right|_{S_*^-}
+ \left.\overline{\operatorname{div}}\bar n\right|_{S_{\ast}^-}
        \ge \tfrac12\kappa w,                                      \tag{3.3}
-\] \emph{where the inequalities are pulled back to \(S_*\) by the normal
-parametrisation. The same inequalities hold when \(w\) is evaluated at
-the area radius of the displaced point.}
+\] \emph{where the inequalities are pulled back to \(S_{\ast}\) by the
+normal parametrisation. The same inequalities hold when \(w\) is
+evaluated at the area radius of the displaced point.}
 
 \textbf{Proof.} We first study the maximal equation at a fixed
 homothetic profile. We then obtain estimates on a collar of \(\Sigma\)
@@ -912,14 +913,14 @@ mean curvature \(f\) takes the form \[
 \] where \(W\) is the value at the current frozen profile. On a
 sufficiently small ball \(|Y|\le d_j\) we have \[
  \begin{split}
- |G(\sigma,0)|&\le C_j(\eta_j^*+\|rf\|_\infty),\\
- \operatorname{Lip}_Y G&\le C_j(d_j+\eta_j^*+
+ |G(\sigma,0)|&\le C_j(\eta_j^{\ast}+\|rf\|_\infty),\\
+ \operatorname{Lip}_Y G&\le C_j(d_j+\eta_j^{\ast}+
                                   \|rf\|_{\mathrm{Lip}}).
  \end{split}                                                       \tag{3.11}
-\] Here \(\eta_j^*\) denotes the reference approximation error and the
-speed of variation, and the source norm is taken in the rescaled collar
-coordinates. Indeed the radial volume density is \(r^2\) times the
-square root of the squared length of the radial graph tangent. Its
+\] Here \(\eta_j^{\ast}\) denotes the reference approximation error and
+the speed of variation, and the source norm is taken in the rescaled
+collar coordinates. Indeed the radial volume density is \(r^2\) times
+the square root of the squared length of the radial graph tangent. Its
 second derivative in the slope is strictly negative on compact subsets
 of the spacelike region. Solving the mean curvature equation for the
 second derivative and Taylor expanding gives (3.10)--(3.11). The
@@ -933,7 +934,7 @@ There is a common quadratic estimate. For the linear part of (3.10), \[
 \] with an absolute \(c>0\) by (3.4). Decrease \(d_j\) and then the
 errors and source norms in (3.11). We obtain \[
  \begin{split}
- (|Y|)_\sigma&\le-c_1|Y|+C_j(\eta_j^*+\|rf\|_\infty),\\
+ (|Y|)_\sigma&\le-c_1|Y|+C_j(\eta_j^{\ast}+\|rf\|_\infty),\\
  (|Y-\widetilde Y|)_\sigma&\le-c_1|Y-\widetilde Y|
  \end{split}    \tag{3.12}
 \] for two solutions with the same source, with \(c_1>0\) independent of
@@ -1025,9 +1026,9 @@ cutoff that the finite comparison up to entry, also for nearby axis
 values, takes place in \(V<V_1\). For deeper axis values the same margin
 is ensured by the common frozen lengths in Section 3.4. After entry the
 bound \(|T|\le\delta_1r\) places the graphs in the second part of
-\(\mathcal W\). Applying the construction with \(f=0\) gives \(S_*\).
-Its centre is regular, and its induced radial metric coefficient tends
-to one at infinity by (3.14), proving completeness.
+\(\mathcal W\). Applying the construction with \(f=0\) gives
+\(S_{\ast}\). Its centre is regular, and its induced radial metric
+coefficient tends to one at infinity by (3.14), proving completeness.
 
 \subsection{3.6. The family and its
 ordering}\label{the-family-and-its-ordering}
@@ -1044,9 +1045,9 @@ normal component of the variation in the direction of decreasing
 gives \(v\ge v(0)>0\). Hence \(\partial_\lambda T_\lambda<0\) throughout
 the interval. With \(\kappa_1\) already fixed, choose
 \(\lambda _1>\lambda _0\) sufficiently close to \(\lambda _0\) that
-\(T_{\lambda_1}\ge T_*-\frac12\kappa_1\) on \([0,R]\), still leaving the
-required length of \(F_0\). Then \[
-                 \min_{[0,R]}(T_*-T_{\lambda _1})>0.              \tag{3.15}
+\(T_{\lambda_1}\ge T_{\ast}-\frac12\kappa_1\) on \([0,R]\), still
+leaving the required length of \(F_0\). Then \[
+                 \min_{[0,R]}(T_{\ast}-T_{\lambda _1})>0.              \tag{3.15}
 \]
 
 We now choose the source, once for the whole family. Set \[
@@ -1065,7 +1066,7 @@ We now prove (3.2). The construction of the maximal graphs \(T_\lambda\)
 applies for every axis value \(-\lambda\) with
 \(0<\lambda\le\lambda_1\), and the variation argument just given shows
 that \(T_\lambda\) decreases in \(\lambda\). Hence
-\(T_\lambda\ge T_*-\frac12\kappa_1\) for all these \(\lambda\). The
+\(T_\lambda\ge T_{\ast}-\frac12\kappa_1\) for all these \(\lambda\). The
 graphs \(\varphi_\lambda\) and \(T_\lambda\) have the same axis value.
 Compare them up to a common entry radius by the finite comparison of
 Section 3.4. In the collar write \(Y_f,Y_0\) for their states. The
@@ -1103,18 +1104,18 @@ satisfies the same prescribed mean curvature equation. This completes
 \subsection{3.7. Normal barriers at the complete
 graph}\label{normal-barriers-at-the-complete-graph}
 
-Write \(\bar h=A_*^2dr^2+r^2d\omega^2\). By (3.14),
-\(A_*=1+O_\infty(r^{-1})\) at infinity, and \(A_*(0)=1\) with the usual
-smooth even expansion at the centre. Set \[
- b(r)=\int_r^\infty\frac{A_*(s)}{s^2}
-                    \left(\int_0^s t^2A_*(t)w(t)\,dt\right)ds .
+Write \(\bar h=A_{\ast}^2dr^2+r^2d\omega^2\). By (3.14),
+\(A_{\ast}=1+O_\infty(r^{-1})\) at infinity, and \(A_{\ast}(0)=1\) with
+the usual smooth even expansion at the centre. Set \[
+ b(r)=\int_r^\infty\frac{A_{\ast}(s)}{s^2}
+                    \left(\int_0^s t^2A_{\ast}(t)w(t)\,dt\right)ds .
 \] The integral converges for \(0<\beta<1\), is strictly positive, and
 defines a smooth radial function at the centre. Differentiation gives \[
  -\bar\Delta b
-   =-\frac1{r^2A_*}\left(\frac{r^2b'}{A_*}\right)'=w,\qquad
+   =-\frac1{r^2A_{\ast}}\left(\frac{r^2b'}{A_{\ast}}\right)'=w,\qquad
  b=O_\infty(r^{-\beta}).
 \] Let \(\mathcal H(u)\) denote the future mean curvature of the normal
-graph of height \(u\) over \(S_*\). Its linearisation is \[
+graph of height \(u\) over \(S_{\ast}\). Its linearisation is \[
  D\mathcal H(0)u=\bar\Delta u-\bar V u,\qquad
  \bar V=|\bar K|^2+\overline{\operatorname{Ric}}(\bar n,\bar n)
        \ge0 .
@@ -1163,11 +1164,12 @@ no timelike vector. Then \(|Du|\le\Lambda\) almost everywhere. The area
 \(A_g(u;V)\) over a measurable set \(V\) is the integral of the induced
 volume density, which is zero where the tangent plane is null.
 
-\textbf{Lemma 4.1.} Let \(\Lambda\ge1\) and \(c_0,a_*>0\). There are
-\(a\in(0,a_*)\) and \(\eta_0>0\), depending only on \(\Lambda,c_0,a_*\),
-with the following property. Let \(\psi:B_1\to\mathbb R\) satisfy
-\(\|\psi\|_{C^2}\le\Lambda\), and let \(\bar g,g\) be smooth Lorentzian
-metrics on \(\mathcal Q=\{|x|<1,\ |T-\psi(x)|<1\}\) which are
+\textbf{Lemma 4.1.} Let \(\Lambda\ge1\) and \(c_0,a_{\ast}>0\). There
+are \(a\in(0,a_{\ast})\) and \(\eta_0>0\), depending only on
+\(\Lambda,c_0,a_{\ast}\), with the following property. Let
+\(\psi:B_1\to\mathbb R\) satisfy \(\|\psi\|_{C^2}\le\Lambda\), and let
+\(\bar g,g\) be smooth Lorentzian metrics on
+\(\mathcal Q=\{|x|<1,\ |T-\psi(x)|<1\}\) which are
 \(\Lambda\)-controlled, with \(\|\bar g\|_{C^2}\le\Lambda\) and
 \(\|g-\bar g\|_{C^0}\le\eta_0\). Suppose that the graph of \(\psi\) is
 spacelike for \(\bar g\), that its future unit normal \(\bar n\)
@@ -1188,7 +1190,7 @@ hence also for \(g\) if \(\eta_0\) is small. In this strip let
 \(\widehat n\) be the field of \(\bar g\)-unit future normals of these
 translates. Its divergence at \((T,x)\) depends only on \(\bar g\) and
 \(\partial\bar g\) at this point and on \(D\varphi,D^2\varphi\) at
-\(x\). If \(a\) is small in terms of \(\Lambda,c_0,a_*\), then \[
+\(x\). If \(a\) is small in terms of \(\Lambda,c_0,a_{\ast}\), then \[
  \operatorname{div}_{\bar g}\widehat n\ge c_0/2\qquad\text{on }\{\psi\le T\le\varphi\}.                    \tag{4.1}
 \] Suppose that \(u\) exists, and recall \(V=\{u<\varphi\}\). Since
 \(u\ge\psi\) we have \(V\subset B_{1/2}\), and over \(V\) both graphs
@@ -1254,13 +1256,13 @@ bounded away from zero, because their tangents are timelike, and \(E\)
 depends smoothly on \(p\). The set \(G\) is measurable, because the
 Lorentzian distance from \(S\) is continuous.
 
-Let \(q_s=E(s,\cdot)^*g\) and let \(J_s\) be its volume Jacobian
+Let \(q_s=E(s,\cdot)^{\ast}g\) and let \(J_s\) be its volume Jacobian
 relative to the metric of \(S\). Before the first focal point the
 Raychaudhuri equation gives \(\partial_s\log J_s=\theta\) with
 \(\theta(0)=0\) and \(\partial_s\theta\le-\theta^2/3\). Hence
 \(J_{\ell(p)}\le1\), by continuity also if the endpoint is a focal
 point. By the Gauss lemma \[
- F^*g=q_{\ell(p)}-d\ell\otimes d\ell
+ F^{\ast}g=q_{\ell(p)}-d\ell\otimes d\ell
 \] at almost every point of \(G\). This form is positive semidefinite,
 so its volume Jacobian is at most \(J_{\ell(p)}\le1\). The area formula,
 applied on countably many Lipschitz pieces, gives
@@ -1270,11 +1272,11 @@ The past case follows by reversing time. \(\square\)
 \section{5. A complete maximal surface in the vacuum
 region}\label{a-complete-maximal-surface-in-the-vacuum-region}
 
-Let \(S_*=\{T=T_*(r)\}\) be the reference maximal graph of Lemma 3.1 and
-\(b,w\) the functions of Lemma 3.1(iii). For small \(\kappa>0\) let
-\(T_\pm=T_\pm^\kappa(r)\) be the functions whose graphs are the normal
-graphs of heights \(\pm\kappa b\) over \(S_*\). Then \(T_-<T_*<T_+\),
-\(|T_\pm-T_*|\le C\kappa b\), and by (3.3) \[
+Let \(S_{\ast}=\{T=T_{\ast}(r)\}\) be the reference maximal graph of
+Lemma 3.1 and \(b,w\) the functions of Lemma 3.1(iii). For small
+\(\kappa>0\) let \(T_\pm=T_\pm^\kappa(r)\) be the functions whose graphs
+are the normal graphs of heights \(\pm\kappa b\) over \(S_{\ast}\). Then
+\(T_-<T_{\ast}<T_+\), \(|T_\pm-T_{\ast}|\le C\kappa b\), and by (3.3) \[
  \operatorname{div}_{\bar g}\bar n|_{T=T_+}\le-\tfrac12\kappa w,\qquad
  \operatorname{div}_{\bar g}\bar n|_{T=T_-}\ge\tfrac12\kappa w,\qquad w=(1+r^2)^{-1-\beta/2}.            \tag{5.1}
 \]
@@ -1299,21 +1301,21 @@ vacuum approximation are chosen.
 
 For \(k\) large consider the set \(\mathcal A_k\) of Lipschitz functions
 \(u\) on \(\{r\le k\}\) whose graphs are weakly spacelike for \(g\),
-with \(u=T_*\) on \(r=k\) and \(T_-\le u\le T_+\). It contains \(T_*\),
-because \(S_*\) is spacelike for \(g\) if the \(\eta_j\) are small. The
-functions in \(\mathcal A_k\) are uniformly Lipschitz, \(\mathcal A_k\)
-is closed under uniform convergence, and the area \(A_g\) is upper
-semicontinuous under uniform convergence of weakly spacelike graphs
-{[}Bar88{]}: it is an infimum of flux functionals of unit timelike
-fields. Let \(u_k\in\mathcal A_k\) maximise the area.
+with \(u=T_{\ast}\) on \(r=k\) and \(T_-\le u\le T_+\). It contains
+\(T_{\ast}\), because \(S_{\ast}\) is spacelike for \(g\) if the
+\(\eta_j\) are small. The functions in \(\mathcal A_k\) are uniformly
+Lipschitz, \(\mathcal A_k\) is closed under uniform convergence, and the
+area \(A_g\) is upper semicontinuous under uniform convergence of weakly
+spacelike graphs {[}Bar88{]}: it is an infimum of flux functionals of
+unit timelike fields. Let \(u_k\in\mathcal A_k\) maximise the area.
 
 \emph{The graph of \(u_k\) does not touch the graphs of \(T_\pm\) for
 \(r<k\).} Suppose that \(u_k(x_0)=T_-(x_0)\). For \(|x_0|\le2r_S\) apply
 Lemma 4.1 on a box around \(x_0\) of size a fixed fraction of \(r+|T|\),
-or of \(r_S\). The surface \(S_*\) stays at a positive distance from the
-tip, so only finitely many blocks are met, and \(\kappa w\) has a
-positive lower bound there. The number \(a_*\) in the lemma is taken
-smaller than \(T_+-T_-\) on the box (rescaled), so that
+or of \(r_S\). The surface \(S_{\ast}\) stays at a positive distance
+from the tip, so only finitely many blocks are met, and \(\kappa w\) has
+a positive lower bound there. The number \(a_{\ast}\) in the lemma is
+taken smaller than \(T_+-T_-\) on the box (rescaled), so that
 \(\max(u_k,\varphi)\in\mathcal A_k\) if the box is contained in
 \(\{r<k\}\). This contradicts maximality if \(\eta_j\) is small. For
 \(|x_0|\ge2r_S\) we have \(g=\bar g\) near \(x_0\), and Lemma 4.1
@@ -1387,8 +1389,8 @@ the derivatives of \(g\), \(U\) and \(\theta\).
 
 \subsection{5.3. Passage to the limit}\label{passage-to-the-limit}
 
-Apply Lemma 5.2 to the graphs of \(u_k\) with \(\theta=T-T_*(r)\), on
-boxes of size comparable to \(r+|T|\) and after rescaling. On these
+Apply Lemma 5.2 to the graphs of \(u_k\) with \(\theta=T-T_{\ast}(r)\),
+on boxes of size comparable to \(r+|T|\) and after rescaling. On these
 graphs \(|\theta|\le C\kappa b\). We fix \(\kappa\) so small that the
 smallness condition of the lemma holds at every \(x_0\). In the
 Schwarzschild end this is possible uniformly, because after rescaling by
@@ -1411,8 +1413,8 @@ whose graph \(S_0\) is maximal and strictly spacelike, with
 \(T_-\le T_0\le T_+\).
 
 \emph{The end.} For \(r\ge r_S\) the metric is Schwarzschild and
-\(T=t\). Since \(T_*=t_\infty+O(r^{-1})\) and \(b=O(r^{-\beta})\), the
-function \(u=T_0-t_\infty\) is \(O(r^{-\beta})\). As in Section 6.1,
+\(T=t\). Since \(T_{\ast}=t_\infty+O(r^{-1})\) and \(b=O(r^{-\beta})\),
+the function \(u=T_0-t_\infty\) is \(O(r^{-\beta})\). As in Section 6.1,
 scaled tilt estimates and interior estimates for (6.4) give
 \(u=O_\infty(\rho^{-\beta})\). So the right-hand side in \[
  \Delta_{\mathbb R^3}u=\partial_i\big(O_\infty(\rho^{-1})\partial_iu\big)+\partial_i\big(O_\infty(1)|\partial u|^2\partial_iu\big)
@@ -1430,19 +1432,19 @@ maximal
 development}{5.4. The region \textbackslash mathcal W\_0 and the maximal development}}\label{the-region-mathcal-w_0-and-the-maximal-development}
 
 Fix a small number \(\kappa_1>0\) and let \[
- \mathcal W_0=\{(T,x):\ T_*(r)-2\kappa_1<T<3\delta_0r\}.                                              \tag{5.4}
+ \mathcal W_0=\{(T,x):\ T_{\ast}(r)-2\kappa_1<T<3\delta_0r\}.                                              \tag{5.4}
 \] We take \(\kappa_1<\lambda_0/4\) so small that the lower boundary is
 spacelike for \(\bar g\) and \(g\) and lies in \(\mathcal W\); this
-choice depends only on \(S_*\) and is made before the family
+choice depends only on \(S_{\ast}\) and is made before the family
 \(\varphi_\lambda\) is chosen, so that (3.2) can be used with this
 \(\kappa_1\). We take \(\kappa\) so small that
-\(|T_0-T_*|<\frac12\min_{r\le R}(T_*-\varphi_{\lambda_1})\) for
-\(r\le R\), with \(R\) and \(\varphi_{\lambda_1}\) from Lemma 3.1(ii),
-and that \(|T_0-T_*|<\kappa_1\) and \(T_0<2\delta_0r\) for \(x\ne0\).
-Then \(S_0\subset\mathcal W_0\subset\mathcal W\). The tip \((0,0)\) is
-not a point of \(\mathcal W_0\), and every neighbourhood of the tip in
-\(\mathcal W\cap\{T\le0\}\) contains a neighbourhood that lies in
-\(\mathcal W_0\) to the future of \(S_0\).
+\(|T_0-T_{\ast}|<\frac12\min_{r\le R}(T_{\ast}-\varphi_{\lambda_1})\)
+for \(r\le R\), with \(R\) and \(\varphi_{\lambda_1}\) from Lemma
+3.1(ii), and that \(|T_0-T_{\ast}|<\kappa_1\) and \(T_0<2\delta_0r\) for
+\(x\ne0\). Then \(S_0\subset\mathcal W_0\subset\mathcal W\). The tip
+\((0,0)\) is not a point of \(\mathcal W_0\), and every neighbourhood of
+the tip in \(\mathcal W\cap\{T\le0\}\) contains a neighbourhood that
+lies in \(\mathcal W_0\) to the future of \(S_0\).
 
 \textbf{Lemma 5.3.} \(S_0\) is a Cauchy surface of \(\mathcal W_0\). The
 maximal globally hyperbolic development \(M\) of \((S_0,h,K)\) contains
@@ -1490,14 +1492,14 @@ In this section \(S_0\) is the maximal surface of Proposition 5.1 and
 \(M\) is its smooth maximal globally hyperbolic development. We write
 the Schwarzschild metric of mass \(m\) as \[
  g=-\alpha^2dt^2+\alpha^{-2}dr^2+r^2d\omega^2,\quad \alpha^2=1-\frac{2m}r,\quad
- r_*=r+2m\log\Big(\frac r{2m}-1\Big),\quad U=\alpha^{-1}\partial_t .
+ r_{\ast}=r+2m\log\Big(\frac r{2m}-1\Big),\quad U=\alpha^{-1}\partial_t .
 \] For \(r\ge r_S\) the surface \(S_0\) is the graph \(t=u_0(r,\omega)\)
 with \(u_0=t_\infty+O_\infty(r^{-1})\). Fix \(r_b\ge r_S\) such that
 \(|u_0-t_\infty|\le1\) for \(r\ge r_b\); since \(T_-\le T_0\le T_+\),
 this number can be chosen in terms of the reference metric only. A
-causal curve satisfies \(|dr_*/dt|\le1\). A causal curve that starts in
-\[
- \mathcal E=\{\,r>r_b,\ |t-t_\infty|<r_*(r)-r_*(r_b)-1\,\}                                 \tag{6.1}
+causal curve satisfies \(|dr_{\ast}/dt|\le1\). A causal curve that
+starts in \[
+ \mathcal E=\{\,r>r_b,\ |t-t_\infty|<r_{\ast}(r)-r_{\ast}(r_b)-1\,\}                                 \tag{6.1}
 \] and runs towards \(S_0\) therefore meets \(S_0\) before it reaches
 \(r=r_b\). So the Schwarzschild region \(\mathcal E\) is contained in
 the domain of dependence of \(S_0\cap\{r>r_b\}\), and
@@ -1594,7 +1596,7 @@ Let \(R\) be large and \(p\in K_R\). Let \(\Omega_p\subset S^2\) be the
 set of directions at angular distance less than \(1/40\) from the
 direction of \(p\); its area \(|\Omega|\) does not depend on \(p\) and
 \(R\). Set \[
- u_{\max}(r)=r_*(r)-r_*(R)+\tfrac25R .
+ u_{\max}(r)=r_{\ast}(r)-r_{\ast}(R)+\tfrac25R .
 \] From \(p\) one can first turn to any direction in \(\Omega_p\) at
 radius near \(R\), using a time less than \(R/10\), and then move
 outwards at a speed slightly less than that of light. Hence \[
@@ -1747,7 +1749,7 @@ vacuum constraint equations. They have the asymptotic form (5.2). Let
 \(T_R\le\tau<\tau_1\), \(\tau>0\). By Proposition 6.1 the leaf
 \(S_\tau\) is a Cauchy surface of \(M\) and \(K_R\subset I^-(S_\tau)\).
 The flow lines of \(\nabla\tau\) show that \(S_0\subset I^-(S_\tau)\).
-This contradicts Proposition 7.1. So \(\tau_1\le\tau_*:=T_R\).
+This contradicts Proposition 7.1. So \(\tau_1\le\tau_{\ast}:=T_R\).
 \(\square\)
 
 \section*{References}\label{references}
